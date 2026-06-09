@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     'en',
+    'en/blog',
     'download',
     'blog',
     'tools',

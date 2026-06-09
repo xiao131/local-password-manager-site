@@ -29,6 +29,11 @@ import prettier from 'prettier'
 const root = process.cwd()
 const isProduction = process.env.NODE_ENV === 'production'
 
+const getRoutePath = (flattenedPath: string) =>
+  flattenedPath.startsWith('en-blog/')
+    ? flattenedPath.replace(/^en-blog\//, 'en/blog/')
+    : flattenedPath
+
 // heroicon mini link
 const icon = fromHtmlIsomorphic(
   `
@@ -50,7 +55,7 @@ const computedFields: ComputedFields = {
   },
   path: {
     type: 'string',
-    resolve: (doc) => doc._raw.flattenedPath,
+    resolve: (doc) => getRoutePath(doc._raw.flattenedPath),
   },
   filePath: {
     type: 'string',
@@ -65,7 +70,8 @@ const computedFields: ComputedFields = {
 async function createTagCount(allBlogs) {
   const tagCount: Record<string, number> = {}
   allBlogs.forEach((file) => {
-    if (file.tags && (!isProduction || file.draft !== true)) {
+    const routePath = getRoutePath(file._raw.flattenedPath)
+    if (routePath.startsWith('blog/') && file.tags && (!isProduction || file.draft !== true)) {
       file.tags.forEach((tag) => {
         const formattedTag = slug(tag)
         if (formattedTag in tagCount) {
@@ -95,7 +101,7 @@ function createSearchIndex(allBlogs) {
 
 export const Blog = defineDocumentType(() => ({
   name: 'Blog',
-  filePathPattern: 'blog/**/*.mdx',
+  filePathPattern: '{blog,en-blog}/**/*.mdx',
   contentType: 'mdx',
   fields: {
     title: { type: 'string', required: true },
@@ -122,7 +128,7 @@ export const Blog = defineDocumentType(() => ({
         dateModified: doc.lastmod || doc.date,
         description: doc.summary,
         image: doc.images ? doc.images[0] : siteMetadata.socialBanner,
-        url: `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}`,
+        url: `${siteMetadata.siteUrl}/${getRoutePath(doc._raw.flattenedPath)}`,
       }),
     },
   },

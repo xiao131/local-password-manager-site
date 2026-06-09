@@ -1,5 +1,6 @@
 import HeroSection from '@/components/HeroSection'
 import AppStoreButton from '@/components/AppStoreButton'
+import Link from '@/components/Link'
 import { APP_FEATURES } from '@/lib/constants'
 import { genPageMetadata } from 'app/seo'
 
@@ -53,7 +54,15 @@ export default function EnglishPage() {
             </ul>
           </div>
           <div className="mt-20 flex justify-center">
-            <AppStoreButton text="Download on the App Store" source="en_features" />
+            <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <AppStoreButton text="Download on the App Store" source="en_features" />
+              <Link
+                href="/en/blog"
+                className="hover:text-primary-600 dark:hover:text-primary-400 text-base font-semibold text-gray-900 dark:text-gray-100"
+              >
+                Read password guides <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

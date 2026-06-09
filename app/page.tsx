@@ -211,7 +211,8 @@ export default async function Page() {
 
       {/* Bottom CTA */}
       <section className="bg-primary-900 relative mx-4 mb-24 max-w-7xl overflow-hidden rounded-3xl py-24 sm:mx-8 lg:mx-auto dark:bg-gray-900">
-        <div className="absolute inset-0 bg-[url('https://tailwindcss.com/_next/static/media/docs-dark@tinypng.1bbe175e.png')] opacity-20 mix-blend-overlay"></div>
+        <div className="absolute inset-x-0 top-0 h-px bg-white/20"></div>
+        <div className="absolute inset-x-8 bottom-0 h-px bg-white/10"></div>
         <div className="relative mx-auto max-w-2xl px-6 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             不想把密码上传到云端？
