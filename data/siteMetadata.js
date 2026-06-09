@@ -30,14 +30,6 @@ const siteMetadata = {
     //   googleAnalyticsId: '', // e.g. G-XXXXXXX
     // },
   },
-  newsletter: {
-    // 不使用 newsletter，第一版不需要
-    provider: '',
-  },
-  comments: {
-    // 不使用评论系统，第一版不需要
-    provider: '',
-  },
   search: {
     provider: 'kbar', // kbar or algolia
     kbarConfig: {
