@@ -15,6 +15,20 @@ const space_grotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
 })
 
+const searchEngineVerification: Metadata['verification'] = {
+  google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+}
+
+const bingSiteVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+const baiduSiteVerification = process.env.NEXT_PUBLIC_BAIDU_SITE_VERIFICATION
+
+if (bingSiteVerification || baiduSiteVerification) {
+  searchEngineVerification.other = {
+    ...(bingSiteVerification ? { 'msvalidate.01': bingSiteVerification } : {}),
+    ...(baiduSiteVerification ? { 'baidu-site-verification': baiduSiteVerification } : {}),
+  }
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
@@ -53,6 +67,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [siteMetadata.socialBanner],
   },
+  verification: searchEngineVerification,
 }
 
 export const viewport: Viewport = {

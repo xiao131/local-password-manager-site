@@ -186,7 +186,14 @@ if (!browserConfig.includes('/static/favicons/mstile-150x150.png')) {
 }
 
 const envExample = read('.env.example')
-for (const requiredEnv of ['NEXT_PUBLIC_SITE_URL', 'NEXT_UMAMI_ID', 'BASE_PATH']) {
+for (const requiredEnv of [
+  'NEXT_PUBLIC_SITE_URL',
+  'NEXT_UMAMI_ID',
+  'NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION',
+  'NEXT_PUBLIC_BING_SITE_VERIFICATION',
+  'NEXT_PUBLIC_BAIDU_SITE_VERIFICATION',
+  'BASE_PATH',
+]) {
   if (!envExample.includes(requiredEnv)) fail(`.env.example missing ${requiredEnv}`)
 }
 for (const removedEnv of ['GISCUS', 'MAILCHIMP', 'CONVERTKIT', 'KLAVIYO', 'REVUE']) {
@@ -201,6 +208,22 @@ if (!siteMetadata.includes('NEXT_PUBLIC_SITE_URL')) {
 const vercelConfig = JSON.parse(read('vercel.json'))
 if (vercelConfig.framework !== 'nextjs') fail('vercel.json must set framework to nextjs')
 if (vercelConfig.buildCommand !== 'npm run build') fail('vercel.json must use npm run build')
+
+const layout = read('app/layout.tsx')
+for (const verificationEnv of [
+  'NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION',
+  'NEXT_PUBLIC_BING_SITE_VERIFICATION',
+  'NEXT_PUBLIC_BAIDU_SITE_VERIFICATION',
+]) {
+  if (!layout.includes(verificationEnv)) {
+    fail(`layout.tsx missing webmaster verification env: ${verificationEnv}`)
+  }
+}
+for (const verificationMeta of ['msvalidate.01', 'baidu-site-verification']) {
+  if (!layout.includes(verificationMeta)) {
+    fail(`layout.tsx missing webmaster verification meta: ${verificationMeta}`)
+  }
+}
 
 const staticPrivacy = read('public/localpass/privacy.html')
 if (staticPrivacy.includes('{{') || staticPrivacy.includes('}}')) {

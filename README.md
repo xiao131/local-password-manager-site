@@ -75,6 +75,9 @@ git remote -v
 ```text
 NEXT_PUBLIC_SITE_URL=https://你的正式域名
 NEXT_UMAMI_ID=可选
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=可选
+NEXT_PUBLIC_BING_SITE_VERIFICATION=可选
+NEXT_PUBLIC_BAIDU_SITE_VERIFICATION=可选
 ```
 
 本地确认：
@@ -89,6 +92,9 @@ Vercel 环境变量至少确认：
 ```text
 NEXT_PUBLIC_SITE_URL
 NEXT_UMAMI_ID（可选）
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION（Google Search Console 验证 token，可选）
+NEXT_PUBLIC_BING_SITE_VERIFICATION（Bing Webmaster Tools 验证 token，可选）
+NEXT_PUBLIC_BAIDU_SITE_VERIFICATION（百度站长平台验证 token，可选）
 ```
 
 部署完成后访问 `/sitemap.xml`、`/robots.txt`、`/privacy` 和 `/localpass/privacy.html?language=`，再提交 Google Search Console、Bing Webmaster Tools、百度站长平台。
