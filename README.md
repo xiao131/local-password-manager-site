@@ -74,7 +74,7 @@ NEXT_UMAMI_ID=...
 
 ## 后续优化
 
-- 补充真实 App 截图和 App Store 素材
+- 首页截图已使用 App Store 页面真实产品素材
 - 用 Lighthouse 检查移动端性能和 SEO
 - 提交 Google Search Console、Bing Webmaster Tools、百度站长平台
 - 根据搜索数据继续扩展中文和英文文章
