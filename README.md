@@ -64,6 +64,12 @@ npm.cmd run check:site
 
 推荐使用 Vercel 部署。部署配置见 `vercel.json`。
 
+上线前先确认 git remote 已经指向你自己的项目仓库，而不是模板仓库：
+
+```powershell
+git remote -v
+```
+
 部署前先复制 `.env.example` 并设置生产域名：
 
 ```text
@@ -86,6 +92,8 @@ NEXT_UMAMI_ID（可选）
 ```
 
 部署完成后访问 `/sitemap.xml`、`/robots.txt`、`/privacy` 和 `/localpass/privacy.html?language=`，再提交 Google Search Console、Bing Webmaster Tools、百度站长平台。
+
+当前机器未检测到 Vercel 登录状态或 `VERCEL_TOKEN`。如果要用 CLI 部署，需要先执行 `vercel login`，或在 CI/Vercel 项目中配置 token 和环境变量。
 
 ## 后续优化
 
