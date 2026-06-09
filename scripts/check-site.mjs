@@ -1,0 +1,163 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const root = path.resolve(__dirname, '..')
+
+const failures = []
+
+function fail(message) {
+  failures.push(message)
+}
+
+function assertExists(relativePath) {
+  if (!fs.existsSync(path.join(root, relativePath))) {
+    fail(`Missing required path: ${relativePath}`)
+  }
+}
+
+function read(relativePath) {
+  return fs.readFileSync(path.join(root, relativePath), 'utf8')
+}
+
+function listMdx(relativeDir) {
+  const dir = path.join(root, relativeDir)
+  if (!fs.existsSync(dir)) return []
+  return fs.readdirSync(dir).filter((name) => name.endsWith('.mdx'))
+}
+
+const requiredPaths = [
+  'app/page.tsx',
+  'app/en/page.tsx',
+  'app/en/blog/page.tsx',
+  'app/en/blog/[...slug]/page.tsx',
+  'app/download/page.tsx',
+  'app/blog/page.tsx',
+  'app/blog/[...slug]/page.tsx',
+  'app/tools/page.tsx',
+  'app/tools/password-generator/page.tsx',
+  'app/tools/password-strength-checker/page.tsx',
+  'app/tools/account-security-checklist/page.tsx',
+  'app/compare/page.tsx',
+  'app/compare/local-password-manager-vs-notes/page.tsx',
+  'app/compare/local-password-manager-vs-browser-password-manager/page.tsx',
+  'app/compare/offline-password-manager-vs-cloud-password-manager/page.tsx',
+  'app/privacy/page.tsx',
+  'app/terms/page.tsx',
+  'app/about/page.tsx',
+  'app/sitemap.ts',
+  'app/robots.ts',
+  'components/AppStoreButton.tsx',
+  'components/BlogCTA.tsx',
+  'lib/analytics.ts',
+  'lib/constants.ts',
+]
+
+requiredPaths.forEach(assertExists)
+
+const zhPosts = listMdx('data/blog')
+const enPosts = listMdx('data/en-blog')
+
+if (zhPosts.length < 12) fail(`Expected at least 12 Chinese posts, found ${zhPosts.length}`)
+if (enPosts.length < 3) fail(`Expected at least 3 English posts, found ${enPosts.length}`)
+
+const sourceExtensions = new Set(['.ts', '.tsx', '.js', '.md', '.mdx'])
+const blockedCopyPatterns = [
+  '绝对安全',
+  '0 风险',
+  '零风险',
+  '最安全',
+  '极致安全',
+  '金融级',
+  '一次性买断',
+  '数据导出',
+  '完全断网',
+  '100% 安全',
+  'unparalleled',
+  'impossible for hackers',
+  'safest choice',
+  'absolutely no telemetry',
+]
+
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      if (['.git', '.next', 'node_modules', '.contentlayer'].includes(entry.name)) return []
+      return walk(fullPath)
+    }
+    return [fullPath]
+  })
+}
+
+for (const file of walk(root)) {
+  if (!sourceExtensions.has(path.extname(file))) continue
+  const relativePath = path.relative(root, file)
+  const content = fs.readFileSync(file, 'utf8')
+  for (const pattern of blockedCopyPatterns) {
+    if (content.includes(pattern)) {
+      fail(`Blocked copy "${pattern}" found in ${relativePath}`)
+    }
+  }
+}
+
+const generator = read('app/tools/password-generator/page.tsx')
+if (!generator.includes('crypto.getRandomValues')) {
+  fail('Password generator must use crypto.getRandomValues')
+}
+if (!generator.includes('excludeAmbiguous')) {
+  fail('Password generator must support excluding ambiguous characters')
+}
+
+const strengthChecker = read('app/tools/password-strength-checker/page.tsx')
+for (const label of ['弱', '中等', '强', '非常强']) {
+  if (!strengthChecker.includes(label)) fail(`Password strength checker missing label: ${label}`)
+}
+
+const checklist = read('app/tools/account-security-checklist/page.tsx')
+for (const risk of ['低风险', '中等风险', '高风险']) {
+  if (!checklist.includes(risk)) fail(`Security checklist missing risk level: ${risk}`)
+}
+
+const appStoreButton = read('components/AppStoreButton.tsx')
+const blogCta = read('components/BlogCTA.tsx')
+const analytics = read('lib/analytics.ts')
+const analyticsEvents = [
+  ['app_store_click', appStoreButton],
+  ['blog_cta_click', blogCta],
+  ['password_generate', generator],
+  ['password_strength_check', strengthChecker],
+  ['security_checklist_complete', checklist],
+]
+
+if (!analytics.includes('trackEvent')) fail('Missing trackEvent helper')
+for (const [eventName, content] of analyticsEvents) {
+  if (!content.includes(eventName)) fail(`Missing analytics event: ${eventName}`)
+}
+
+const sitemap = read('app/sitemap.ts')
+for (const route of [
+  'download',
+  'tools/password-generator',
+  'tools/password-strength-checker',
+  'tools/account-security-checklist',
+  'compare/local-password-manager-vs-notes',
+  'compare/local-password-manager-vs-browser-password-manager',
+  'compare/offline-password-manager-vs-cloud-password-manager',
+  'en/blog',
+]) {
+  if (!sitemap.includes(route)) fail(`Sitemap missing route: ${route}`)
+}
+
+if (failures.length > 0) {
+  console.error('Site checks failed:')
+  for (const failure of failures) {
+    console.error(`- ${failure}`)
+  }
+  process.exit(1)
+}
+
+console.log('Site checks passed.')
+console.log(`Chinese posts: ${zhPosts.length}`)
+console.log(`English posts: ${enPosts.length}`)

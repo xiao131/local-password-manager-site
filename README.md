@@ -17,6 +17,12 @@ npm.cmd run dev
 npm.cmd run build
 ```
 
+本地验收检查：
+
+```powershell
+npm.cmd run check:site
+```
+
 ## 已实现页面
 
 - `/` 中文首页
