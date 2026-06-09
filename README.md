@@ -75,6 +75,7 @@ NEXT_UMAMI_ID=...
 ## 后续优化
 
 - 首页截图已使用 App Store 页面真实产品素材
-- 用 Lighthouse 检查移动端性能和 SEO
+- 本地 Lighthouse 已通过：Performance 91，SEO 100
+- 已用 390px 移动端截图检查首页、下载页、工具页和密码生成器
 - 提交 Google Search Console、Bing Webmaster Tools、百度站长平台
 - 根据搜索数据继续扩展中文和英文文章

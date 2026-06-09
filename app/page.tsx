@@ -136,10 +136,10 @@ export default async function Page() {
       <section className="bg-gray-50/50 py-24 dark:bg-gray-900/10">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-              为什么选择 {APP_NAME}？
+            <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+              为什么选择 <span className="block sm:inline">Local Password Manager？</span>
             </h2>
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+            <p className="mx-auto mt-4 max-w-sm text-base text-gray-600 sm:max-w-none sm:text-lg dark:text-gray-400">
               专为注重隐私的用户设计，降低云端存储带来的泄露风险
             </p>
           </div>

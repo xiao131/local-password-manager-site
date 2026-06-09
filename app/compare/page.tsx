@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({
@@ -41,7 +40,7 @@ export default function ComparePage() {
         <div className="mx-auto mt-16 max-w-2xl sm:mt-20">
           <div className="divide-y divide-gray-200 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:divide-gray-800 dark:border-gray-800 dark:bg-gray-900">
             {comparisons.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className="group block p-6 transition-colors hover:bg-gray-50 sm:p-8 dark:hover:bg-gray-800/50"
@@ -64,7 +63,7 @@ export default function ComparePage() {
                     </svg>
                   </div>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

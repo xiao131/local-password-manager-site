@@ -37,6 +37,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 codex-edge-profile*/
+.codex-edge-profile*/
+.codex-reports/
 
 # local env files
 .env.local

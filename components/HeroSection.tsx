@@ -1,6 +1,6 @@
 import AppStoreButton from './AppStoreButton'
 import PrivacyBadge from './PrivacyBadge'
-import Link from 'next/link'
+import Link from './Link'
 import Image from 'next/image'
 
 interface Props {
@@ -17,10 +17,12 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
           <div className="mb-6 flex justify-center lg:justify-start">
             <PrivacyBadge />
           </div>
-          <h1 className="mt-10 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl dark:text-white">
+          <h1 className="mt-10 text-3xl font-bold tracking-tight [overflow-wrap:anywhere] text-gray-900 sm:text-6xl dark:text-white">
             {title}
           </h1>
-          <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-400">{subtitle}</p>
+          <p className="mt-6 text-base leading-8 text-gray-600 sm:text-lg dark:text-gray-400">
+            {subtitle}
+          </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-x-6 gap-y-4 sm:flex-row lg:justify-start">
             <AppStoreButton
               text={language === 'zh' ? '在 App Store 免费下载' : 'Download on the App Store'}
@@ -38,7 +40,7 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
         </div>
 
         {/* Real App Screenshot Mockup */}
-        <div className="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:mt-0 lg:mr-0 lg:ml-10 lg:max-w-none lg:flex-none xl:ml-32">
+        <div className="mx-auto mt-16 hidden max-w-2xl md:flex lg:mt-0 lg:mr-0 lg:ml-10 lg:max-w-none lg:flex-none xl:ml-32">
           <div className="relative flex max-w-3xl flex-none items-center justify-center sm:max-w-5xl lg:max-w-none">
             {/* 主图：正面展示 */}
             <div className="relative z-10 w-[280px] overflow-hidden rounded-[2.5rem] border-[10px] border-gray-900 bg-gray-900 shadow-2xl ring-1 ring-gray-900/10 sm:w-[320px] dark:border-gray-800">
@@ -48,7 +50,7 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
                 width={600}
                 height={1300}
                 className="h-auto w-full object-cover"
-                priority
+                sizes="320px"
               />
             </div>
 
@@ -60,6 +62,7 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
                 width={600}
                 height={1300}
                 className="h-auto w-full object-cover"
+                sizes="320px"
               />
             </div>
           </div>

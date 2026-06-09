@@ -76,7 +76,7 @@ export default function PasswordGenerator() {
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
             安全密码生成器
           </h1>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+          <p className="mx-auto mt-4 max-w-sm text-base text-gray-600 sm:max-w-none sm:text-lg dark:text-gray-400">
             在您的设备本地实时生成高强度随机密码。生成过程在浏览器中完成，不会上传密码内容。
           </p>
           <div className="mt-6 flex justify-center">

@@ -1,16 +1,13 @@
 import 'css/tailwind.css'
-import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
 import { Space_Grotesk } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
-import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { APP_NAME, APP_STORE_URL } from '@/lib/constants'
-import { ThemeProviders } from './theme-providers'
-import { Metadata } from 'next'
+import { Metadata, Viewport } from 'next'
 
 const space_grotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -58,8 +55,44 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const basePath = process.env.BASE_PATH || ''
+  const colorSchemeScript = `
+try {
+  const savedTheme = localStorage.getItem('theme')
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+  document.documentElement.classList.toggle('dark', savedTheme === 'dark' || (!savedTheme && prefersDark))
+} catch (_) {}
+`
+  const clickAnalyticsScript = `
+document.addEventListener('click', function (event) {
+  const target = event.target && event.target.closest('[data-analytics-event]')
+  if (!target) return
+
+  const source = target.getAttribute('data-analytics-source') || 'app_store_button'
+  const events = [
+    target.getAttribute('data-analytics-event'),
+    target.getAttribute('data-analytics-extra-event'),
+  ].filter(Boolean)
+
+  function track(eventName) {
+    const payload = { source: source }
+    const umami = window.umami
+    if (typeof umami === 'function') {
+      umami(eventName, payload)
+    } else if (umami && typeof umami.track === 'function') {
+      umami.track(eventName, payload)
+    }
+  }
+
+  events.forEach(track)
+})
+`
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -118,25 +151,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
+      <body className="overflow-x-hidden bg-white text-black antialiased dark:bg-gray-950 dark:text-white">
+        <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <ThemeProviders>
-          <div className="flex min-h-screen flex-col">
-            <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
-            <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-              <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-                <Header />
-              </div>
-              <main className="flex-1">{children}</main>
-            </SearchProvider>
-            <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-              <Footer />
-            </div>
+        <script dangerouslySetInnerHTML={{ __html: clickAnalyticsScript }} />
+        <div className="flex min-h-screen flex-col">
+          <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
+          <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+            <Header />
           </div>
-        </ThemeProviders>
+          <main className="flex-1">{children}</main>
+          <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   )

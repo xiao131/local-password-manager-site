@@ -13,8 +13,9 @@ export default function DownloadPage() {
   return (
     <div className="py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
-        <h1 className="mb-8 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
-          获取 {APP_NAME}
+        <h1 className="mb-8 text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
+          获取 <span className="block sm:inline">Local Password</span>
+          <span className="block sm:inline"> Manager</span>
         </h1>
 
         <div className="relative mb-12 overflow-hidden rounded-3xl bg-white p-8 shadow-xl ring-1 ring-gray-200 sm:p-12 dark:bg-gray-900 dark:ring-gray-800">

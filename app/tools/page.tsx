@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { APP_NAME } from '@/lib/constants'
 import { genPageMetadata } from 'app/seo'
 
@@ -45,13 +44,13 @@ export default function ToolsPage() {
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
             免费密码安全工具
           </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+          <p className="mx-auto mt-4 max-w-sm text-base text-gray-600 sm:max-w-none sm:text-lg dark:text-gray-400">
             所有工具均在您的浏览器本地运行，不会将密码内容上传到服务器。
           </p>
         </div>
         <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
           {tools.map((tool) => (
-            <Link
+            <a
               key={tool.name}
               href={tool.href}
               className="flex flex-col rounded-3xl bg-white p-8 shadow-sm ring-1 ring-gray-200 transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-gray-800 dark:ring-gray-700"
@@ -71,7 +70,7 @@ export default function ToolsPage() {
                   →
                 </span>
               </div>
-            </Link>
+            </a>
           ))}
         </div>
       </div>

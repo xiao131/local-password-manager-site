@@ -1,8 +1,4 @@
-'use client'
-
-import Link from 'next/link'
 import { APP_STORE_URL } from '@/lib/constants'
-import { trackEvent } from '@/lib/analytics'
 
 interface Props {
   text?: string
@@ -17,17 +13,14 @@ export default function AppStoreButton({
   source = 'app_store_button',
   eventName,
 }: Props) {
-  const handleClick = () => {
-    trackEvent('app_store_click', { source })
-    if (eventName) trackEvent(eventName, { source })
-  }
-
   return (
-    <Link
+    <a
       href={APP_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={handleClick}
+      data-analytics-event="app_store_click"
+      data-analytics-extra-event={eventName}
+      data-analytics-source={source}
       className={`bg-primary-600 hover:bg-primary-500 inline-flex items-center justify-center rounded-xl px-8 py-3.5 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-95 ${className}`}
     >
       <svg className="mr-2 h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -35,6 +28,6 @@ export default function AppStoreButton({
         <path d="M12 21.5c-5.247 0-9.5-4.253-9.5-9.5S6.753 2.5 12 2.5s9.5 4.253 9.5 9.5-4.253 9.5-9.5 9.5Zm0-17.5c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8Z" />
       </svg>
       {text}
-    </Link>
+    </a>
   )
 }
