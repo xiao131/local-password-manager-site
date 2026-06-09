@@ -38,6 +38,7 @@ npm.cmd run check:site
 - `/privacy` 隐私政策
 - `/terms` 用户协议
 - `/about` 关于页
+- `/localpass/privacy.html?language=` App Store 后台兼容隐私政策静态页
 
 ## 内容结构
 
@@ -57,6 +58,7 @@ npm.cmd run check:site
 - 不做云端密码存储
 - 密码生成器和密码强度检测均在浏览器本地运行
 - 埋点只记录事件和非敏感状态，不记录用户输入的密码
+- `public/localpass/privacy.html` 用于兼容 App Store 后台的隐私政策链接
 
 ## 部署
 

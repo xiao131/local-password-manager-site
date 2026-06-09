@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Password Manager - 隐私政策</title>
+    <meta
+      name="description"
+      content="Local Password Manager 隐私政策：App Store 隐私信息显示开发者不收集用户数据，应用以本地离线使用为核心。"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #dbe4ee;
+        --accent: #1d4ed8;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #020617;
+          --panel: #0f172a;
+          --text: #f8fafc;
+          --muted: #cbd5e1;
+          --border: #1e293b;
+          --accent: #93c5fd;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", sans-serif;
+        line-height: 1.72;
+      }
+
+      main {
+        width: min(920px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0;
+      }
+
+      article {
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--panel);
+        padding: clamp(24px, 5vw, 56px);
+        box-shadow: 0 18px 60px rgb(15 23 42 / 0.08);
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(32px, 7vw, 52px);
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin: 36px 0 12px;
+        font-size: clamp(20px, 4vw, 26px);
+      }
+
+      p,
+      li {
+        color: var(--muted);
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .lead {
+        margin: 0 0 28px;
+        font-size: 18px;
+      }
+
+      .updated {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      ul {
+        padding-left: 1.35rem;
+      }
+
+      footer {
+        margin-top: 32px;
+        color: var(--muted);
+        font-size: 14px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <h1>Local Password Manager 隐私政策</h1>
+        <p class="lead">您的密码数据应由您自己掌控。本政策说明应用和官网如何处理数据。</p>
+        <p class="updated">最后更新日期：2026年06月10日</p>
+
+        <h2>隐私保护说明</h2>
+        <p>
+          Local Password Manager 是一款以本地离线使用为核心的 iPhone
+          密码管理应用。App Store 隐私信息显示开发者不收集用户数据。
+        </p>
+        <ul>
+          <li>不要求注册账号或登录。</li>
+          <li>不设计云端密码库。</li>
+          <li>不上传用户保存在应用内的密码数据。</li>
+          <li>网站免费工具不会将用户输入的密码发送到服务器。</li>
+        </ul>
+
+        <h2>应用数据收集声明</h2>
+        <p>
+          Local Password Manager 的应用设计重点是本地保存和离线使用。根据当前 App Store
+          隐私信息，开发者不收集用户数据。
+        </p>
+        <ul>
+          <li>无需注册账号或登录。</li>
+          <li>核心密码库保存在用户设备本地。</li>
+          <li>不提供云端同步、网页端密码库或浏览器插件。</li>
+          <li>不使用任何会上传用户密码的在线检测接口。</li>
+        </ul>
+
+        <h2>本地存储与加密</h2>
+        <p>
+          应用使用本地数据存储方式，并以 AES-256
+          加密保护本地密码数据。由于没有云端同步或密码找回服务，用户需要妥善保管设备、主密码和自己的备份。
+        </p>
+
+        <h2>官网与免费工具</h2>
+        <p>
+          官网可能使用基础访问统计工具，以了解页面访问和按钮点击情况。密码生成器、密码强度检测和账号安全自测清单均在浏览器本地运行。
+        </p>
+        <ul>
+          <li>不记录用户生成的密码。</li>
+          <li>不记录用户输入检测的密码。</li>
+          <li>不将密码内容发送到服务器或第三方服务。</li>
+          <li>埋点只记录事件名称、入口来源和非敏感状态。</li>
+        </ul>
+
+        <h2>联系我们</h2>
+        <p>
+          如果您对隐私政策有任何疑问或建议，请通过
+          <a href="mailto:mimind996@gmail.com">mimind996@gmail.com</a> 联系我们。
+        </p>
+      </article>
+      <footer>Copyright © 2026 Yu Liu. All rights reserved.</footer>
+    </main>
+  </body>
+</html>

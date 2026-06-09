@@ -58,6 +58,7 @@ const requiredPaths = [
   'components/BlogCTA.tsx',
   'lib/analytics.ts',
   'lib/constants.ts',
+  'public/localpass/privacy.html',
 ]
 
 requiredPaths.forEach(assertExists)
@@ -80,7 +81,7 @@ const enPosts = listMdx('data/en-blog')
 if (zhPosts.length < 12) fail(`Expected at least 12 Chinese posts, found ${zhPosts.length}`)
 if (enPosts.length < 3) fail(`Expected at least 3 English posts, found ${enPosts.length}`)
 
-const sourceExtensions = new Set(['.ts', '.tsx', '.js', '.md', '.mdx'])
+const sourceExtensions = new Set(['.ts', '.tsx', '.js', '.md', '.mdx', '.html'])
 const blockedCopyPatterns = [
   '绝对安全',
   '0 风险',
@@ -180,6 +181,20 @@ for (const icon of manifest.icons || []) {
 const browserConfig = read('public/static/favicons/browserconfig.xml')
 if (!browserConfig.includes('/static/favicons/mstile-150x150.png')) {
   fail('browserconfig.xml must point to the shipped mstile asset')
+}
+
+const staticPrivacy = read('public/localpass/privacy.html')
+if (staticPrivacy.includes('{{') || staticPrivacy.includes('}}')) {
+  fail('Static App Store privacy page must not contain template placeholders')
+}
+for (const requiredCopy of [
+  'App Store 隐私信息显示开发者不收集用户数据',
+  '网站免费工具不会将用户输入的密码发送到服务器',
+  '不记录用户输入检测的密码',
+]) {
+  if (!staticPrivacy.includes(requiredCopy)) {
+    fail(`Static privacy page missing copy: ${requiredCopy}`)
+  }
 }
 
 if (failures.length > 0) {
