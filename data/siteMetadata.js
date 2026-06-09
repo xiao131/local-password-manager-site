@@ -1,9 +1,9 @@
-/** @type {import("pliny/config").PlinyConfig } */
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://localpasswordmanager.app').replace(
   /\/$/,
   ''
 )
 
+/** @type {import("pliny/config").PlinyConfig } */
 const siteMetadata = {
   title: 'Local Password Manager｜本地离线 iPhone 密码管理器',
   author: 'Yu Liu',
