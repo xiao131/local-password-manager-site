@@ -58,6 +58,8 @@ const requiredPaths = [
   'components/BlogCTA.tsx',
   'lib/analytics.ts',
   'lib/constants.ts',
+  '.env.example',
+  'vercel.json',
   'public/localpass/privacy.html',
 ]
 
@@ -182,6 +184,23 @@ const browserConfig = read('public/static/favicons/browserconfig.xml')
 if (!browserConfig.includes('/static/favicons/mstile-150x150.png')) {
   fail('browserconfig.xml must point to the shipped mstile asset')
 }
+
+const envExample = read('.env.example')
+for (const requiredEnv of ['NEXT_PUBLIC_SITE_URL', 'NEXT_UMAMI_ID', 'BASE_PATH']) {
+  if (!envExample.includes(requiredEnv)) fail(`.env.example missing ${requiredEnv}`)
+}
+for (const removedEnv of ['GISCUS', 'MAILCHIMP', 'CONVERTKIT', 'KLAVIYO', 'REVUE']) {
+  if (envExample.includes(removedEnv)) fail(`.env.example still contains template env: ${removedEnv}`)
+}
+
+const siteMetadata = read('data/siteMetadata.js')
+if (!siteMetadata.includes('NEXT_PUBLIC_SITE_URL')) {
+  fail('siteMetadata must read NEXT_PUBLIC_SITE_URL for deployment canonical URLs')
+}
+
+const vercelConfig = JSON.parse(read('vercel.json'))
+if (vercelConfig.framework !== 'nextjs') fail('vercel.json must set framework to nextjs')
+if (vercelConfig.buildCommand !== 'npm run build') fail('vercel.json must use npm run build')
 
 const staticPrivacy = read('public/localpass/privacy.html')
 if (staticPrivacy.includes('{{') || staticPrivacy.includes('}}')) {
