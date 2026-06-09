@@ -17,6 +17,12 @@ function assertExists(relativePath) {
   }
 }
 
+function assertMissing(relativePath) {
+  if (fs.existsSync(path.join(root, relativePath))) {
+    fail(`Remove unused starter asset: ${relativePath}`)
+  }
+}
+
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), 'utf8')
 }
@@ -55,6 +61,18 @@ const requiredPaths = [
 ]
 
 requiredPaths.forEach(assertExists)
+
+const removedStarterAssets = [
+  'public/static/images/avatar.png',
+  'public/static/images/github-traffic.png',
+  'public/static/images/google.png',
+  'public/static/images/ocean.jpeg',
+  'public/static/images/sparrowhawk-avatar.jpg',
+  'public/static/images/time-machine.jpg',
+  'public/static/images/canada',
+]
+
+removedStarterAssets.forEach(assertMissing)
 
 const zhPosts = listMdx('data/blog')
 const enPosts = listMdx('data/en-blog')
