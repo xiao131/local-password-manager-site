@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import PrivacyBadge from '@/components/PrivacyBadge'
 
 export default function PasswordGenerator() {
@@ -12,7 +12,7 @@ export default function PasswordGenerator() {
   const [includeSymbols, setIncludeSymbols] = useState(true)
   const [copied, setCopied] = useState(false)
 
-  const generatePassword = () => {
+  const generatePassword = useCallback(() => {
     let charset = ''
     if (includeLowercase) charset += 'abcdefghijklmnopqrstuvwxyz'
     if (includeUppercase) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -33,11 +33,11 @@ export default function PasswordGenerator() {
     }
     setPassword(newPassword)
     setCopied(false)
-  }
+  }, [includeLowercase, includeNumbers, includeSymbols, includeUppercase, length])
 
   useEffect(() => {
     generatePassword()
-  }, [length, includeUppercase, includeLowercase, includeNumbers, includeSymbols])
+  }, [generatePassword])
 
   const copyToClipboard = async () => {
     if (!password || password === '请至少选择一种字符类型') return

@@ -8,7 +8,7 @@ export default function PasswordStrengthChecker() {
 
   const checkStrength = (pwd: string) => {
     let score = 0
-    const feedback = []
+    const feedback: string[] = []
 
     if (!pwd)
       return {
