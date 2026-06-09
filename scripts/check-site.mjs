@@ -173,6 +173,7 @@ if (!screenshotGallery.includes('appScreenshots')) {
 }
 
 const sitemap = read('app/sitemap.ts')
+const robots = read('app/robots.ts')
 for (const route of [
   'download',
   'tools/password-generator',
@@ -184,6 +185,10 @@ for (const route of [
   'en/blog',
 ]) {
   if (!sitemap.includes(route)) fail(`Sitemap missing route: ${route}`)
+}
+
+if (!robots.includes('new URL(siteMetadata.siteUrl).origin')) {
+  fail('robots.ts must use the site origin for the Host directive')
 }
 
 const manifest = JSON.parse(read('public/static/favicons/site.webmanifest'))
