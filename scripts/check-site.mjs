@@ -59,6 +59,7 @@ const requiredPaths = [
   'lib/analytics.ts',
   'lib/constants.ts',
   '.env.example',
+  '.github/workflows/site-check.yml',
   'vercel.json',
   'public/localpass/privacy.html',
 ]
@@ -208,6 +209,13 @@ if (!siteMetadata.includes('NEXT_PUBLIC_SITE_URL')) {
 const vercelConfig = JSON.parse(read('vercel.json'))
 if (vercelConfig.framework !== 'nextjs') fail('vercel.json must set framework to nextjs')
 if (vercelConfig.buildCommand !== 'npm run build') fail('vercel.json must use npm run build')
+
+const workflow = read('.github/workflows/site-check.yml')
+for (const workflowCommand of ['npm ci', 'npm run check:site', 'npm run build']) {
+  if (!workflow.includes(workflowCommand)) {
+    fail(`Site check workflow missing command: ${workflowCommand}`)
+  }
+}
 
 const layout = read('app/layout.tsx')
 for (const verificationEnv of [

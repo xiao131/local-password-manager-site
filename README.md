@@ -87,6 +87,8 @@ npm.cmd run check:site
 npm.cmd run build
 ```
 
+仓库已包含 GitHub Actions 工作流 `.github/workflows/site-check.yml`，推送到 `main` 或提交 PR 时会自动执行同样的检查和构建。
+
 Vercel 环境变量至少确认：
 
 ```text
