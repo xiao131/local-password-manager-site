@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import PrivacyBadge from '@/components/PrivacyBadge'
+import { trackEvent } from '@/lib/analytics'
 
 export default function PasswordGenerator() {
   const [password, setPassword] = useState('')
@@ -10,30 +11,48 @@ export default function PasswordGenerator() {
   const [includeLowercase, setIncludeLowercase] = useState(true)
   const [includeNumbers, setIncludeNumbers] = useState(true)
   const [includeSymbols, setIncludeSymbols] = useState(true)
+  const [excludeAmbiguous, setExcludeAmbiguous] = useState(true)
   const [copied, setCopied] = useState(false)
 
-  const generatePassword = useCallback(() => {
-    let charset = ''
-    if (includeLowercase) charset += 'abcdefghijklmnopqrstuvwxyz'
-    if (includeUppercase) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-    if (includeNumbers) charset += '0123456789'
-    if (includeSymbols) charset += '!@#$%^&*()_+~`|}{[]:;?><,./-='
+  const generatePassword = useCallback(
+    (shouldTrack = false) => {
+      let charset = ''
+      if (includeLowercase)
+        charset += excludeAmbiguous ? 'abcdefghijkmnopqrstuvwxyz' : 'abcdefghijklmnopqrstuvwxyz'
+      if (includeUppercase)
+        charset += excludeAmbiguous ? 'ABCDEFGHJKLMNPQRSTUVWXYZ' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+      if (includeNumbers) charset += excludeAmbiguous ? '23456789' : '0123456789'
+      if (includeSymbols)
+        charset += excludeAmbiguous ? '!@#$%^&*_-+=?.,' : '!@#$%^&*()_+~`|}{[]:;?><,./-='
 
-    if (charset === '') {
-      setPassword('请至少选择一种字符类型')
-      return
-    }
+      if (charset === '') {
+        setPassword('请至少选择一种字符类型')
+        return
+      }
 
-    let newPassword = ''
-    const array = new Uint32Array(length)
-    window.crypto.getRandomValues(array)
+      let newPassword = ''
+      const array = new Uint32Array(length)
+      window.crypto.getRandomValues(array)
 
-    for (let i = 0; i < length; i++) {
-      newPassword += charset[array[i] % charset.length]
-    }
-    setPassword(newPassword)
-    setCopied(false)
-  }, [includeLowercase, includeNumbers, includeSymbols, includeUppercase, length])
+      for (let i = 0; i < length; i++) {
+        newPassword += charset[array[i] % charset.length]
+      }
+      setPassword(newPassword)
+      setCopied(false)
+      if (shouldTrack) {
+        trackEvent('password_generate', {
+          length,
+          excludeAmbiguous,
+          characterTypes:
+            Number(includeLowercase) +
+            Number(includeUppercase) +
+            Number(includeNumbers) +
+            Number(includeSymbols),
+        })
+      }
+    },
+    [excludeAmbiguous, includeLowercase, includeNumbers, includeSymbols, includeUppercase, length]
+  )
 
   useEffect(() => {
     generatePassword()
@@ -58,7 +77,7 @@ export default function PasswordGenerator() {
             安全密码生成器
           </h1>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            在您的设备本地实时生成高强度随机密码。本工具不连接网络，100% 安全。
+            在您的设备本地实时生成高强度随机密码。生成过程在浏览器中完成，不会上传密码内容。
           </p>
           <div className="mt-6 flex justify-center">
             <PrivacyBadge features={['纯前端运行', '不上传数据', '加密学随机数']} />
@@ -157,10 +176,19 @@ export default function PasswordGenerator() {
                 />
                 <span className="text-gray-700 dark:text-gray-300">特殊符号 (!@#$%)</span>
               </label>
+              <label className="flex cursor-pointer items-center space-x-3">
+                <input
+                  type="checkbox"
+                  checked={excludeAmbiguous}
+                  onChange={(e) => setExcludeAmbiguous(e.target.checked)}
+                  className="text-primary-600 focus:ring-primary-500 h-5 w-5 rounded border-gray-300"
+                />
+                <span className="text-gray-700 dark:text-gray-300">排除易混淆字符 (0/O/1/l/I)</span>
+              </label>
             </div>
 
             <button
-              onClick={generatePassword}
+              onClick={() => generatePassword(true)}
               className="bg-primary-600 hover:bg-primary-500 w-full rounded-xl py-4 text-lg font-bold text-white shadow-sm transition-colors"
             >
               重新生成密码

@@ -1,4 +1,12 @@
 import Link from 'next/link'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: '密码管理方式对比',
+  description:
+    '对比本地密码管理器、备忘录、浏览器密码管理器和云端密码管理器，选择更适合自己的密码保存方式。',
+  path: '/compare',
+})
 
 const comparisons = [
   {
@@ -27,7 +35,7 @@ export default function ComparePage() {
             密码管理方式对比
           </h2>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            我们为您全面对比了目前最常见的几种密码管理方案，帮助您做出最安全的选择。
+            我们为您对比几种常见的密码管理方案，帮助您选择更适合自己的方式。
           </p>
         </div>
         <div className="mx-auto mt-16 max-w-2xl sm:mt-20">

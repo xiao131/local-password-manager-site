@@ -1,11 +1,12 @@
 'use client'
 
 import { useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 
 const questions = [
   {
     id: 1,
-    text: '你是否在多个不同的网站（如微信、邮箱、购物网站）使用同一个密码？',
+    text: '你是否多个网站共用同一个密码？',
     options: [
       { text: '是的，我几乎所有地方都用同一个密码', score: 0 },
       { text: '部分重要网站不同，不太重要的用同一个', score: 5 },
@@ -14,30 +15,47 @@ const questions = [
   },
   {
     id: 2,
-    text: '你的密码通常包含哪些字符？',
+    text: '你的主邮箱是否开启了两步验证？',
     options: [
-      { text: '纯字母或纯数字（例如姓名拼音或生日）', score: 0 },
-      { text: '字母加数字', score: 5 },
-      { text: '大小写字母、数字和特殊符号', score: 10 },
+      { text: '没有开启，或者不确定', score: 0 },
+      { text: '部分重要账号开启了', score: 5 },
+      { text: '主邮箱和核心账号都已开启', score: 10 },
     ],
   },
   {
     id: 3,
-    text: '你平时把密码记录在哪里？',
+    text: '你是否仍在使用生日、手机号、姓名拼音作为密码？',
     options: [
-      { text: '脑子里（全靠记忆）', score: 2 },
-      { text: '手机备忘录或纸质笔记本上', score: 4 },
-      { text: '微信收藏或文件传输助手', score: 0 },
-      { text: '专门的密码管理器软件（如 Local Password Manager）', score: 10 },
+      { text: '经常使用这类容易被猜到的信息', score: 0 },
+      { text: '少数不重要账号还在使用', score: 5 },
+      { text: '没有，我会使用随机或复杂密码', score: 10 },
     ],
   },
   {
     id: 4,
-    text: '你会定期更改重要的账号密码吗？',
+    text: '你是否把密码明文保存在备忘录或聊天记录里？',
     options: [
-      { text: '从来不改，除非系统强制要求', score: 0 },
-      { text: '想起来的时候偶尔会改', score: 5 },
-      { text: '是的，我会定期修改核心账号的密码', score: 10 },
+      { text: '是的，很多密码都这样保存', score: 0 },
+      { text: '少量不重要账号这样保存', score: 5 },
+      { text: '没有，密码会放在专门工具或离线安全位置', score: 10 },
+    ],
+  },
+  {
+    id: 5,
+    text: '你是否定期整理不再使用的账号？',
+    options: [
+      { text: '从不整理，也不知道哪些账号还在用', score: 0 },
+      { text: '偶尔整理重要账号', score: 5 },
+      { text: '会定期关闭或清理不用的账号', score: 10 },
+    ],
+  },
+  {
+    id: 6,
+    text: '你是否为支付、邮箱、社交账号设置了不同密码？',
+    options: [
+      { text: '没有，核心账号也有共用密码', score: 0 },
+      { text: '部分核心账号不同', score: 5 },
+      { text: '是的，核心账号都使用不同密码', score: 10 },
     ],
   },
 ]
@@ -56,27 +74,31 @@ export default function SecurityChecklist() {
       return
     }
     setShowResult(true)
+    trackEvent('security_checklist_complete', { risk: result.level })
   }
 
   const totalScore = Object.values(answers).reduce((a, b) => a + b, 0)
   const maxScore = questions.length * 10
   const percent = (totalScore / maxScore) * 100
 
-  let level = ''
-  let advice = ''
-  if (percent === 100) {
-    level = '非常优秀 🏆'
-    advice =
-      '你的密码安全习惯非常好！请继续保持，推荐使用密码管理器来更轻松地管理你那复杂且唯一的密码。'
-  } else if (percent >= 60) {
-    level = '良好，但有提升空间 👍'
-    advice =
-      '你有一定的安全意识，但在某些细节上还需要改进。建议：不要在不同平台重复使用密码，使用专门的密码管理器来替代备忘录记录。'
-  } else {
-    level = '危险 ⚠️'
-    advice =
-      '你的账号处于高风险状态！极易受到撞库攻击或被熟人破解。强烈建议：立刻使用【密码生成器】为核心账号更换高强度密码，并下载 Local Password Manager 妥善保存。'
-  }
+  const result =
+    percent >= 80
+      ? {
+          level: '低风险',
+          advice:
+            '你的账号密码管理习惯较好。建议继续保持不同账号使用不同密码，并定期整理不再使用的账号。',
+        }
+      : percent >= 50
+        ? {
+            level: '中等风险',
+            advice:
+              '你已经有一定安全意识，但仍有可改进空间。建议优先处理重复密码、未开启两步验证和明文记录密码的问题。',
+          }
+        : {
+            level: '高风险',
+            advice:
+              '你的账号管理方式存在明显风险。建议先为邮箱、支付和社交账号更换不同的高强度密码，并使用本地密码管理器分类保存。',
+          }
 
   return (
     <div className="py-16 sm:py-24">
@@ -86,7 +108,7 @@ export default function SecurityChecklist() {
             账号安全自测清单
           </h1>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            花 1 分钟时间，通过这 4 个问题测试你的账号密码管理习惯是否及格。
+            花 1 分钟时间，通过这 6 个问题测试你的账号密码管理习惯是否及格。
           </p>
         </div>
 
@@ -136,11 +158,13 @@ export default function SecurityChecklist() {
             <div className="text-primary-600 dark:text-primary-400 mb-6 text-6xl font-bold">
               {totalScore} <span className="text-2xl text-gray-400">/ {maxScore}</span>
             </div>
-            <div className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">{level}</div>
+            <div className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
+              {result.level}
+            </div>
 
             <div className="mb-8 rounded-2xl border border-gray-100 bg-gray-50 p-6 text-left dark:border-gray-700 dark:bg-gray-900">
               <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">专家建议：</h3>
-              <p className="leading-relaxed text-gray-600 dark:text-gray-400">{advice}</p>
+              <p className="leading-relaxed text-gray-600 dark:text-gray-400">{result.advice}</p>
             </div>
 
             <button

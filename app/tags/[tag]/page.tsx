@@ -16,9 +16,10 @@ export async function generateMetadata(props: {
   const tag = decodeURI(params.tag)
   return genPageMetadata({
     title: tag,
-    description: `${siteMetadata.title} ${tag} tagged content`,
+    description: `浏览与 ${tag} 相关的密码安全文章。`,
+    path: `/tags/${params.tag}`,
     alternates: {
-      canonical: './',
+      canonical: `/tags/${params.tag}`,
       types: {
         'application/rss+xml': `${siteMetadata.siteUrl}/tags/${tag}/feed.xml`,
       },

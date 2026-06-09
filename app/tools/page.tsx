@@ -1,5 +1,13 @@
 import Link from 'next/link'
 import { APP_NAME } from '@/lib/constants'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: '免费密码安全工具',
+  description:
+    '使用本地运行的密码生成器、密码强度检测和账号安全自测清单。工具不会将密码内容上传到服务器。',
+  path: '/tools',
+})
 
 const tools = [
   {
@@ -13,7 +21,7 @@ const tools = [
   {
     name: '密码强度检测',
     description:
-      '检测你的密码安全性，包含长度、字符种类及常见弱密码分析。纯本地运行，不上传任何数据。',
+      '检测你的密码安全性，包含长度、字符种类及常见弱密码分析。纯本地运行，不上传密码内容。',
     href: '/tools/password-strength-checker',
     icon: '🛡️',
     color:
@@ -38,7 +46,7 @@ export default function ToolsPage() {
             免费密码安全工具
           </h2>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            所有工具均在您的浏览器本地运行，不会将任何密码数据上传到服务器。
+            所有工具均在您的浏览器本地运行，不会将密码内容上传到服务器。
           </p>
         </div>
         <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">

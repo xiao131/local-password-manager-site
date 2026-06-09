@@ -14,8 +14,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.lastmod || post.date,
     }))
 
-  const routes = ['', 'blog', 'projects', 'tags'].map((route) => ({
-    url: `${siteUrl}/${route}`,
+  const routes = [
+    '',
+    'en',
+    'download',
+    'blog',
+    'tools',
+    'tools/password-generator',
+    'tools/password-strength-checker',
+    'tools/account-security-checklist',
+    'compare',
+    'compare/local-password-manager-vs-notes',
+    'compare/local-password-manager-vs-browser-password-manager',
+    'compare/offline-password-manager-vs-cloud-password-manager',
+    'privacy',
+    'terms',
+    'about',
+    'tags',
+  ].map((route) => ({
+    url: route ? `${siteUrl}/${route}` : siteUrl,
     lastModified: new Date().toISOString().split('T')[0],
   }))
 

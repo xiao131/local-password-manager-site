@@ -1,5 +1,13 @@
 import AppStoreButton from '@/components/AppStoreButton'
 import { APP_NAME } from '@/lib/constants'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: `下载 ${APP_NAME}｜iPhone 本地离线密码管理器`,
+  description:
+    '下载 Local Password Manager，在 iPhone 本地离线保存、分类和搜索账号密码。App Store 当前显示为 Free。',
+  path: '/download',
+})
 
 export default function DownloadPage() {
   return (
@@ -59,6 +67,7 @@ export default function DownloadPage() {
 
           <AppStoreButton
             text="在 App Store 免费下载"
+            source="download_page"
             className="w-full px-12 py-4 text-lg sm:w-auto"
           />
         </div>

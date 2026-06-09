@@ -1,17 +1,33 @@
+'use client'
+
 import Link from 'next/link'
 import { APP_STORE_URL } from '@/lib/constants'
+import { trackEvent } from '@/lib/analytics'
 
 interface Props {
   text?: string
   className?: string
+  source?: string
+  eventName?: string
 }
 
-export default function AppStoreButton({ text = 'App Store 免费下载', className = '' }: Props) {
+export default function AppStoreButton({
+  text = 'App Store 免费下载',
+  className = '',
+  source = 'app_store_button',
+  eventName,
+}: Props) {
+  const handleClick = () => {
+    trackEvent('app_store_click', { source })
+    if (eventName) trackEvent(eventName, { source })
+  }
+
   return (
     <Link
       href={APP_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleClick}
       className={`bg-primary-600 hover:bg-primary-500 inline-flex items-center justify-center rounded-xl px-8 py-3.5 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-95 ${className}`}
     >
       <svg className="mr-2 h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

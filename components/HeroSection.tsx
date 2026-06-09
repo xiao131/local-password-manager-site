@@ -24,6 +24,7 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
           <div className="mt-10 flex flex-col items-center justify-center gap-x-6 gap-y-4 sm:flex-row lg:justify-start">
             <AppStoreButton
               text={language === 'zh' ? '在 App Store 免费下载' : 'Download on the App Store'}
+              source={language === 'zh' ? 'hero_zh' : 'hero_en'}
             />
             {language === 'zh' && (
               <Link

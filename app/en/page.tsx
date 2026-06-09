@@ -1,6 +1,15 @@
 import HeroSection from '@/components/HeroSection'
 import AppStoreButton from '@/components/AppStoreButton'
 import { APP_FEATURES } from '@/lib/constants'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: 'Local Password Manager for iPhone',
+  description:
+    'A local offline password manager for iPhone with AES-256 encryption, local storage, folders, tags, search, and a built-in password generator.',
+  path: '/en',
+  locale: 'en_US',
+})
 
 export default function EnglishPage() {
   return (
@@ -44,7 +53,7 @@ export default function EnglishPage() {
             </ul>
           </div>
           <div className="mt-20 flex justify-center">
-            <AppStoreButton text="Download on the App Store" />
+            <AppStoreButton text="Download on the App Store" source="en_features" />
           </div>
         </div>
       </section>

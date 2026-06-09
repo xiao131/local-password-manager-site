@@ -1,4 +1,11 @@
 import { APP_NAME } from '@/lib/constants'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: `关于 ${APP_NAME}`,
+  description: '了解 Local Password Manager 为什么选择本地保存、离线使用和隐私优先的产品方向。',
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (
@@ -22,24 +29,24 @@ export default function AboutPage() {
         <h2>回归纯粹：离线与本地</h2>
         <p>
           因此，我们打造了 {APP_NAME}
-          。这是一款“复古”但极致安全的密码管理器。它砍掉了所有云同步、账号登录、共享等花哨功能，只保留最核心的密码管理能力。
+          。这是一款强调本地保存和离线使用的密码管理器。它砍掉了云同步、账号登录、共享等复杂功能，只保留最核心的密码管理能力。
         </p>
         <ul>
           <li>
-            <strong>无云端：</strong>你的密码数据永远只存在于你的设备上。
+            <strong>无云端密码库：</strong>你的密码数据主要保存在自己的设备本地。
           </li>
           <li>
-            <strong>高加密：</strong>使用金融级的 AES-256-GCM 算法进行加密。
+            <strong>AES-256-GCM：</strong>使用 AES-256-GCM 算法对本地数据进行加密。
           </li>
           <li>
-            <strong>纯净：</strong>不收集任何用户隐私数据，甚至不需要网络权限即可运行。
+            <strong>隐私优先：</strong>App Store 隐私信息显示开发者不收集用户数据。
           </li>
         </ul>
 
         <h2>我们的愿景</h2>
         <p>
           我们希望为那些注重隐私、追求极简的个人用户，提供一款干净、纯粹、值得信赖的本地密码管理工具。在{' '}
-          {APP_NAME} 里，你才是你数据的唯一主人。
+          {APP_NAME} 里，你可以把密码数据保存在自己的 iPhone 本地。
         </p>
       </article>
     </div>

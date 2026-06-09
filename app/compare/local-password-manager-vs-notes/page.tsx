@@ -1,14 +1,26 @@
 import CompareTable from '@/components/CompareTable'
 import AppStoreButton from '@/components/AppStoreButton'
 import { APP_NAME } from '@/lib/constants'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: '本地密码管理器 vs 备忘录',
+  description:
+    '把密码存在备忘录里是否合适？对比本地密码管理器和普通备忘录在加密、分类、搜索和云同步风险上的差异。',
+  path: '/compare/local-password-manager-vs-notes',
+})
 
 const items = [
-  { feature: '数据加密', productA: '✅ AES-256 金融级加密', productB: '❌ 明文存储（易被窥探）' },
-  { feature: '离线能力', productA: '✅ 完全离线', productB: '✅ 离线，但可能会自动同步到云端' },
+  { feature: '数据加密', productA: 'AES-256 加密存储', productB: '普通文本容易被直接查看' },
+  {
+    feature: '离线能力',
+    productA: '核心使用场景离线运行',
+    productB: '可离线记录，但可能会自动同步到云端',
+  },
   {
     feature: '云端泄露风险',
-    productA: '✅ 极低（不上传）',
-    productB: '❌ 较高（iCloud/网盘一旦被黑即全部泄露）',
+    productA: '降低云端同步带来的暴露风险',
+    productB: '需要留意备忘录和网盘的同步设置',
   },
   {
     feature: '搜索能力',
@@ -28,7 +40,7 @@ export default function CompareVsNotes() {
             本地密码管理器 vs 备忘录
           </h1>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-            很多人习惯用手机自带的“备忘录”来记录账号密码，这确实很方便，但也极其危险。备忘录的文本通常是明文显示的，借手机给别人时容易被看到，且云同步功能会让密码面临云端泄露的风险。使用专门的本地密码管理器，可以兼顾安全与便利。
+            很多人习惯用手机自带的“备忘录”来记录账号密码，这确实很方便，但也存在明显风险。备忘录的文本通常是明文显示的，借手机给别人时容易被看到，且云同步功能会让密码面临额外的云端暴露风险。使用专门的本地密码管理器，可以更好地分类、搜索和加密保存密码。
           </p>
         </div>
 
@@ -38,7 +50,7 @@ export default function CompareVsNotes() {
           <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
             为了安全，是时候换用专业的密码管理器了
           </h2>
-          <AppStoreButton />
+          <AppStoreButton eventName="compare_cta_click" source="compare_notes" />
         </div>
       </div>
     </div>

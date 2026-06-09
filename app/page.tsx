@@ -2,6 +2,14 @@ import { APP_NAME, APP_TAGLINE_ZH } from '@/lib/constants'
 import HeroSection from '@/components/HeroSection'
 import FeatureCard from '@/components/FeatureCard'
 import AppStoreButton from '@/components/AppStoreButton'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: `${APP_NAME}｜${APP_TAGLINE_ZH}`,
+  description:
+    'Local Password Manager 是一款 iPhone 本地离线密码管理器，支持 AES-256 加密、分类标签、全文搜索和密码生成器。无需联网，隐私优先。',
+  path: '/',
+})
 
 const features = [
   {
@@ -34,7 +42,7 @@ const features = [
   },
   {
     title: 'AES-256 加密',
-    description: '使用金融级 AES-256 加密保护本地密码数据。',
+    description: '使用 AES-256 加密保护本地密码数据。',
     icon: (
       <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path
@@ -132,7 +140,7 @@ export default async function Page() {
               为什么选择 {APP_NAME}？
             </h2>
             <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-              专为注重隐私的用户设计，彻底杜绝云端泄露隐患
+              专为注重隐私的用户设计，降低云端存储带来的泄露风险
             </p>
           </div>
           <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
@@ -214,6 +222,7 @@ export default async function Page() {
           <div className="mt-10 flex items-center justify-center gap-x-6">
             <AppStoreButton
               text="前往 App Store 下载"
+              source="home_bottom_cta"
               className="!text-primary-900 bg-white ring-1 ring-gray-200 ring-inset hover:bg-gray-50"
             />
           </div>

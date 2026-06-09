@@ -1,6 +1,14 @@
 import CompareTable from '@/components/CompareTable'
 import AppStoreButton from '@/components/AppStoreButton'
 import { APP_NAME } from '@/lib/constants'
+import { genPageMetadata } from 'app/seo'
+
+export const metadata = genPageMetadata({
+  title: '本地密码管理器 vs 浏览器保存密码',
+  description:
+    '对比本地密码管理器和浏览器密码管理器在整理方式、自动填充、独立保护和使用场景上的差异。',
+  path: '/compare/local-password-manager-vs-browser-password-manager',
+})
 
 const items = [
   {
@@ -10,8 +18,8 @@ const items = [
   },
   {
     feature: '自动填充',
-    productA: '⚠️ 支持 iOS 密码自动填充（需开启）',
-    productB: '✅ 浏览器内无缝自动填充',
+    productA: '以独立 App 记录、搜索和复制为主',
+    productB: '浏览器内自动填充更方便',
   },
   {
     feature: '独立安全性',
@@ -19,9 +27,9 @@ const items = [
     productB: '⚠️ 依赖浏览器登录状态，电脑借人容易泄露',
   },
   {
-    feature: '数据导出',
-    productA: '✅ 随时导出为加密或明文文件',
-    productB: '⚠️ 某些浏览器导出功能受限或步骤繁琐',
+    feature: '整理方式',
+    productA: '支持文件夹、标签、收藏等本地整理方式',
+    productB: '主要按浏览器账号和站点记录组织',
   },
   { feature: '专注度', productA: '✅ 专为管理密码而生', productB: '⚠️ 只是浏览器的附属功能' },
 ]
@@ -46,7 +54,7 @@ export default function CompareVsBrowser() {
           <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
             将核心账号放进独立保险箱
           </h2>
-          <AppStoreButton />
+          <AppStoreButton eventName="compare_cta_click" source="compare_browser" />
         </div>
       </div>
     </div>
