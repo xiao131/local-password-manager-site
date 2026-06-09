@@ -56,13 +56,21 @@ const requiredPaths = [
   'app/robots.ts',
   'scripts/check-deploy.mjs',
   'components/AppStoreButton.tsx',
+  'components/AppScreenshotGallery.tsx',
   'components/BlogCTA.tsx',
+  'data/appScreenshots.ts',
   'lib/analytics.ts',
   'lib/constants.ts',
   '.env.example',
   '.github/workflows/site-check.yml',
   'vercel.json',
   'public/localpass/privacy.html',
+  'public/static/images/app-screenshot-folder-management.webp',
+  'public/static/images/app-screenshot-folders.webp',
+  'public/static/images/app-screenshot-icons.webp',
+  'public/static/images/app-screenshot-password-generator.webp',
+  'public/static/images/app-screenshot-password-management.webp',
+  'public/static/images/app-screenshot-tags.webp',
 ]
 
 requiredPaths.forEach(assertExists)
@@ -144,6 +152,7 @@ for (const risk of ['低风险', '中等风险', '高风险']) {
 }
 
 const appStoreButton = read('components/AppStoreButton.tsx')
+const screenshotGallery = read('components/AppScreenshotGallery.tsx')
 const blogCta = read('components/BlogCTA.tsx')
 const analytics = read('lib/analytics.ts')
 const analyticsEvents = [
@@ -157,6 +166,10 @@ const analyticsEvents = [
 if (!analytics.includes('trackEvent')) fail('Missing trackEvent helper')
 for (const [eventName, content] of analyticsEvents) {
   if (!content.includes(eventName)) fail(`Missing analytics event: ${eventName}`)
+}
+
+if (!screenshotGallery.includes('appScreenshots')) {
+  fail('Screenshot gallery must render App Store screenshot data')
 }
 
 const sitemap = read('app/sitemap.ts')

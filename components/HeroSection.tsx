@@ -45,7 +45,7 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
             {/* 主图：正面展示 */}
             <div className="relative z-10 w-[280px] overflow-hidden rounded-[2.5rem] border-[10px] border-gray-900 bg-gray-900 shadow-2xl ring-1 ring-gray-900/10 sm:w-[320px] dark:border-gray-800">
               <Image
-                src="/static/images/screenshot1.webp"
+                src="/static/images/app-screenshot-password-management.webp"
                 alt="Local Password Manager App Screenshot"
                 width={600}
                 height={1300}
@@ -57,7 +57,7 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
             {/* 副图：侧面叠层展示视觉纵深 */}
             <div className="absolute top-8 left-20 -z-10 hidden w-[280px] rotate-[8deg] overflow-hidden rounded-[2.5rem] border-[10px] border-gray-800/60 bg-gray-900 opacity-70 shadow-xl transition-transform hover:rotate-6 sm:left-32 sm:w-[320px] md:block">
               <Image
-                src="/static/images/screenshot2.webp"
+                src="/static/images/app-screenshot-password-generator.webp"
                 alt="Local Password Manager App Features"
                 width={600}
                 height={1300}

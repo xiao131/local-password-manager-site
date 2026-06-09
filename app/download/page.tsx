@@ -1,4 +1,5 @@
 import AppStoreButton from '@/components/AppStoreButton'
+import AppScreenshotGallery from '@/components/AppScreenshotGallery'
 import { APP_NAME } from '@/lib/constants'
 import { genPageMetadata } from 'app/seo'
 
@@ -19,9 +20,6 @@ export default function DownloadPage() {
         </h1>
 
         <div className="relative mb-12 overflow-hidden rounded-3xl bg-white p-8 shadow-xl ring-1 ring-gray-200 sm:p-12 dark:bg-gray-900 dark:ring-gray-800">
-          <div className="bg-primary-500 absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 rounded-full opacity-10 blur-2xl"></div>
-          <div className="absolute bottom-0 left-0 -mb-4 -ml-4 h-24 w-24 rounded-full bg-green-500 opacity-10 blur-2xl"></div>
-
           <dl className="mb-12 grid grid-cols-1 gap-x-8 gap-y-6 border-b border-gray-100 pb-12 text-left sm:grid-cols-2 dark:border-gray-800">
             <div>
               <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">产品名</dt>
@@ -98,6 +96,7 @@ export default function DownloadPage() {
           </div>
         </div>
       </div>
+      <AppScreenshotGallery />
     </div>
   )
 }

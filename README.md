@@ -113,7 +113,7 @@ NEXT_PUBLIC_BAIDU_SITE_VERIFICATION（百度站长平台验证 token，可选）
 
 ## 后续优化
 
-- 首页截图已使用 App Store 页面真实产品素材
+- 首页和下载页已使用 App Store 页面真实产品截图素材
 - 本地 Lighthouse 已通过：Performance 91，SEO 100
 - 已用 390px 移动端截图检查首页、下载页、工具页和密码生成器
 - 提交 Google Search Console、Bing Webmaster Tools、百度站长平台
