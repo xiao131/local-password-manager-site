@@ -54,6 +54,7 @@ const requiredPaths = [
   'app/about/page.tsx',
   'app/sitemap.ts',
   'app/robots.ts',
+  'scripts/check-deploy.mjs',
   'components/AppStoreButton.tsx',
   'components/BlogCTA.tsx',
   'lib/analytics.ts',
