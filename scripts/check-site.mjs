@@ -168,6 +168,20 @@ for (const route of [
   if (!sitemap.includes(route)) fail(`Sitemap missing route: ${route}`)
 }
 
+const manifest = JSON.parse(read('public/static/favicons/site.webmanifest'))
+if (manifest.name !== 'Local Password Manager') fail('Web manifest must use the product name')
+if (manifest.short_name !== 'LocalPass') fail('Web manifest must use a short product name')
+for (const icon of manifest.icons || []) {
+  if (!icon.src.startsWith('/static/favicons/')) {
+    fail(`Web manifest icon must point to /static/favicons/: ${icon.src}`)
+  }
+}
+
+const browserConfig = read('public/static/favicons/browserconfig.xml')
+if (!browserConfig.includes('/static/favicons/mstile-150x150.png')) {
+  fail('browserconfig.xml must point to the shipped mstile asset')
+}
+
 if (failures.length > 0) {
   console.error('Site checks failed:')
   for (const failure of failures) {
