@@ -1,6 +1,6 @@
 {
-  "name": "tailwind-nextjs-starter-blog",
-  "version": "2.4.0",
+  "name": "local-password-manager-site",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "start": "next dev",
