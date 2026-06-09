@@ -23,6 +23,12 @@ function getGitRemote() {
 }
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+const nodeMajor = Number.parseInt(process.versions.node.split('.')[0], 10)
+
+if (nodeMajor < 22 || nodeMajor >= 25) {
+  fail(`Use Node.js >=22 <25 for deployment checks. Current version: ${process.versions.node}.`)
+}
+
 if (!siteUrl) {
   fail('Set NEXT_PUBLIC_SITE_URL to the production domain before deployment.')
 } else if (!siteUrl.startsWith('https://')) {

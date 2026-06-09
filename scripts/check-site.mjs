@@ -62,6 +62,7 @@ const requiredPaths = [
   'lib/analytics.ts',
   'lib/constants.ts',
   '.env.example',
+  '.nvmrc',
   '.github/workflows/site-check.yml',
   'vercel.json',
   'public/localpass/privacy.html',
@@ -234,6 +235,17 @@ for (const workflowCommand of ['npm ci', 'npm run check:site', 'npm run build'])
   if (!workflow.includes(workflowCommand)) {
     fail(`Site check workflow missing command: ${workflowCommand}`)
   }
+}
+if (!workflow.includes('node-version-file: .nvmrc')) {
+  fail('Site check workflow must read Node.js version from .nvmrc')
+}
+
+const nodeVersion = read('.nvmrc').trim()
+if (nodeVersion !== '22') fail('.nvmrc must pin Node.js 22')
+
+const packageJson = JSON.parse(read('package.json'))
+if (packageJson.engines?.node !== '>=22 <25') {
+  fail('package.json must declare the supported Node.js engine range')
 }
 
 const layout = read('app/layout.tsx')

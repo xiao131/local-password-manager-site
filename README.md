@@ -6,6 +6,8 @@ Local Password Manager 的官网、内容站和免费工具站。项目基于 Ne
 
 PowerShell 如果拦截 `npm.ps1`，请使用 `npm.cmd`：
 
+推荐使用 Node.js 22 LTS。项目包含 `.nvmrc`，CI 也会读取同一个版本文件。
+
 ```powershell
 npm.cmd install
 npm.cmd run dev
