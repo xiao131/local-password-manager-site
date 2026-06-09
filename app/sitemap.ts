@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'compare/local-password-manager-vs-browser-password-manager',
     'compare/offline-password-manager-vs-cloud-password-manager',
     'privacy',
+    'localpass/privacy.html',
     'terms',
     'about',
     'tags',

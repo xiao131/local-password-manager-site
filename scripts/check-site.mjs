@@ -183,6 +183,7 @@ for (const route of [
   'compare/local-password-manager-vs-notes',
   'compare/local-password-manager-vs-browser-password-manager',
   'compare/offline-password-manager-vs-cloud-password-manager',
+  'localpass/privacy.html',
   'en/blog',
 ]) {
   if (!sitemap.includes(route)) fail(`Sitemap missing route: ${route}`)
