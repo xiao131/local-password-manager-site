@@ -24,7 +24,12 @@ function assertMissing(relativePath) {
 }
 
 function read(relativePath) {
-  return fs.readFileSync(path.join(root, relativePath), 'utf8')
+  const filePath = path.join(root, relativePath)
+  if (!fs.existsSync(filePath)) {
+    fail(`Missing required path: ${relativePath}`)
+    return ''
+  }
+  return fs.readFileSync(filePath, 'utf8')
 }
 
 function listMdx(relativeDir) {
@@ -58,10 +63,13 @@ const requiredPaths = [
   'components/AppStoreButton.tsx',
   'components/AppScreenshotGallery.tsx',
   'components/BlogCTA.tsx',
+  'components/Breadcrumbs.tsx',
   'components/HeaderNav.tsx',
+  'components/StructuredData.tsx',
   'data/appScreenshots.ts',
   'lib/analytics.ts',
   'lib/constants.ts',
+  'lib/structuredData.ts',
   '.env.example',
   '.nvmrc',
   '.github/workflows/site-check.yml',
@@ -220,7 +228,8 @@ for (const requiredEnv of [
   if (!envExample.includes(requiredEnv)) fail(`.env.example missing ${requiredEnv}`)
 }
 for (const removedEnv of ['GISCUS', 'MAILCHIMP', 'CONVERTKIT', 'KLAVIYO', 'REVUE']) {
-  if (envExample.includes(removedEnv)) fail(`.env.example still contains template env: ${removedEnv}`)
+  if (envExample.includes(removedEnv))
+    fail(`.env.example still contains template env: ${removedEnv}`)
 }
 
 const siteMetadata = read('data/siteMetadata.js')
@@ -240,6 +249,9 @@ for (const workflowCommand of ['npm ci', 'npm run check:site', 'npm run build'])
 }
 if (!workflow.includes('node-version-file: .nvmrc')) {
   fail('Site check workflow must read Node.js version from .nvmrc')
+}
+if (fs.existsSync(path.join(root, '.github/workflows/pages.yml'))) {
+  fail('Remove legacy GitHub Pages workflow; the deployment path is Vercel with npm')
 }
 
 const nodeVersion = read('.nvmrc').trim()
@@ -263,6 +275,54 @@ for (const verificationEnv of [
 for (const verificationMeta of ['msvalidate.01', 'baidu-site-verification']) {
   if (!layout.includes(verificationMeta)) {
     fail(`layout.tsx missing webmaster verification meta: ${verificationMeta}`)
+  }
+}
+
+const structuredData = read('lib/structuredData.ts')
+const structuredDataComponent = read('components/StructuredData.tsx')
+for (const requiredStructuredDataCode of [
+  'buildFaqPageJsonLd',
+  'buildWebApplicationJsonLd',
+  'buildBreadcrumbListJsonLd',
+]) {
+  if (!structuredData.includes(requiredStructuredDataCode)) {
+    fail(`Structured data helper missing: ${requiredStructuredDataCode}`)
+  }
+}
+if (!structuredDataComponent.includes('application/ld+json')) {
+  fail('StructuredData component must render application/ld+json script tags')
+}
+
+const home = read('app/page.tsx')
+for (const requiredHomeStructuredData of ['StructuredData', 'buildFaqPageJsonLd', 'FAQPage']) {
+  if (!home.includes(requiredHomeStructuredData)) {
+    fail(`Homepage missing FAQ structured data: ${requiredHomeStructuredData}`)
+  }
+}
+
+for (const toolPage of [
+  'app/tools/password-generator/layout.tsx',
+  'app/tools/password-strength-checker/layout.tsx',
+  'app/tools/account-security-checklist/layout.tsx',
+]) {
+  const content = read(toolPage)
+  for (const requiredToolStructuredData of ['StructuredData', 'buildWebApplicationJsonLd']) {
+    if (!content.includes(requiredToolStructuredData)) {
+      fail(`${toolPage} missing WebApplication structured data: ${requiredToolStructuredData}`)
+    }
+  }
+}
+
+for (const comparePage of [
+  'app/compare/local-password-manager-vs-notes/page.tsx',
+  'app/compare/local-password-manager-vs-browser-password-manager/page.tsx',
+  'app/compare/offline-password-manager-vs-cloud-password-manager/page.tsx',
+]) {
+  const content = read(comparePage)
+  for (const requiredBreadcrumbCode of ['Breadcrumbs', 'buildBreadcrumbListJsonLd']) {
+    if (!content.includes(requiredBreadcrumbCode)) {
+      fail(`${comparePage} missing breadcrumb structured data: ${requiredBreadcrumbCode}`)
+    }
   }
 }
 

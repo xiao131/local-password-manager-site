@@ -2,6 +2,8 @@ import { APP_NAME, APP_TAGLINE_ZH } from '@/lib/constants'
 import HeroSection from '@/components/HeroSection'
 import FeatureCard from '@/components/FeatureCard'
 import AppStoreButton from '@/components/AppStoreButton'
+import StructuredData from '@/components/StructuredData'
+import { buildFaqPageJsonLd } from '@/lib/structuredData'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({
@@ -123,9 +125,30 @@ const useCases = [
   '为不同网站生成不同密码',
 ]
 
+const homepageFaqs = [
+  {
+    question: 'Local Password Manager 会把密码上传到云端吗？',
+    answer:
+      '不会。它面向本地离线管理，账号密码保存在 iPhone 本地；官网免费工具也在浏览器本地运行，不会上传密码内容。',
+  },
+  {
+    question: '这款 App 适合什么人？',
+    answer: '它适合主要在 iPhone 上管理个人账号，并且关注本地保存、离线使用和隐私边界的用户。',
+  },
+  {
+    question: '是否支持云同步或团队共享？',
+    answer:
+      '第一版不提供云同步、团队共享或浏览器插件。如果你强依赖多设备自动同步，云端密码管理器可能更适合。',
+  },
+]
+
+const homepageFAQPageJsonLd = buildFaqPageJsonLd(homepageFaqs)
+
 export default async function Page() {
   return (
     <>
+      <StructuredData data={homepageFAQPageJsonLd} />
+
       <HeroSection
         title="本地离线密码管理器"
         subtitle="在 iPhone 上安全保存和管理账号密码。无需联网，本地存储，AES-256 加密，隐私优先。"
@@ -206,6 +229,29 @@ export default async function Page() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-gray-50/50 py-24 dark:bg-gray-900/10">
+        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+              常见问题
+            </h2>
+            <p className="mx-auto mt-4 max-w-sm text-base text-gray-600 sm:max-w-none sm:text-lg dark:text-gray-400">
+              围绕本地保存、离线使用和适用边界的几个核心问题
+            </p>
+          </div>
+          <dl className="mx-auto mt-12 max-w-3xl divide-y divide-gray-200 dark:divide-gray-800">
+            {homepageFaqs.map((item) => (
+              <div key={item.question} className="py-6">
+                <dt className="text-lg font-semibold text-gray-900 dark:text-white">
+                  {item.question}
+                </dt>
+                <dd className="mt-3 leading-7 text-gray-600 dark:text-gray-400">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

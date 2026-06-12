@@ -1,6 +1,9 @@
+import Breadcrumbs from '@/components/Breadcrumbs'
 import CompareTable from '@/components/CompareTable'
 import AppStoreButton from '@/components/AppStoreButton'
+import StructuredData from '@/components/StructuredData'
 import { APP_NAME } from '@/lib/constants'
+import { buildBreadcrumbListJsonLd } from '@/lib/structuredData'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({
@@ -34,30 +37,45 @@ const items = [
   },
 ]
 
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '密码管理方式对比', path: '/compare' },
+  {
+    name: '离线密码管理器 vs 云端密码管理器',
+    path: '/compare/offline-password-manager-vs-cloud-password-manager',
+  },
+]
+
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd(breadcrumbItems)
+
 export default function CompareVsCloud() {
   return (
-    <div className="py-24 sm:py-32">
-      <div className="mx-auto max-w-4xl px-6 lg:px-8">
-        <div className="mb-12">
-          <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
-            离线密码管理器 vs 云端密码管理器
-          </h1>
-          <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-            1Password、Bitwarden、LastPass
-            等云端密码管理器提供了多端同步便利，但也意味着你需要信任服务商的云端安全和账号保护机制。如果你主要使用
-            iPhone，并且更在意本地保存和离线使用，本地离线密码管理器可能更贴近你的需求。
-          </p>
-        </div>
+    <>
+      <StructuredData data={breadcrumbJsonLd} />
+      <div className="py-24 sm:py-32">
+        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+          <Breadcrumbs items={breadcrumbItems} />
+          <div className="mb-12">
+            <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
+              离线密码管理器 vs 云端密码管理器
+            </h1>
+            <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+              1Password、Bitwarden、LastPass
+              等云端密码管理器提供了多端同步便利，但也意味着你需要信任服务商的云端安全和账号保护机制。如果你主要使用
+              iPhone，并且更在意本地保存和离线使用，本地离线密码管理器可能更贴近你的需求。
+            </p>
+          </div>
 
-        <CompareTable productAName={APP_NAME} productBName="云端同步密码管理器" items={items} />
+          <CompareTable productAName={APP_NAME} productBName="云端同步密码管理器" items={items} />
 
-        <div className="mt-16 rounded-3xl bg-gray-50 p-8 text-center sm:p-12 dark:bg-gray-900">
-          <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
-            把密码留在自己的 iPhone 本地
-          </h2>
-          <AppStoreButton eventName="compare_cta_click" source="compare_cloud" />
+          <div className="mt-16 rounded-3xl bg-gray-50 p-8 text-center sm:p-12 dark:bg-gray-900">
+            <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
+              把密码留在自己的 iPhone 本地
+            </h2>
+            <AppStoreButton eventName="compare_cta_click" source="compare_cloud" />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   )
 }
