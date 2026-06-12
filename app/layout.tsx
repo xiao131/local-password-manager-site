@@ -1,19 +1,12 @@
 import 'css/tailwind.css'
 import 'remark-github-blockquote-alert/alert.css'
 
-import { Space_Grotesk } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { APP_NAME, APP_STORE_URL } from '@/lib/constants'
 import { Metadata, Viewport } from 'next'
-
-const space_grotesk = Space_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-space-grotesk',
-})
 
 const searchEngineVerification: Metadata['verification'] = {
   google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
@@ -134,11 +127,7 @@ document.addEventListener('click', function (event) {
   ]
 
   return (
-    <html
-      lang={siteMetadata.language}
-      className={`${space_grotesk.variable} scroll-smooth`}
-      suppressHydrationWarning
-    >
+    <html lang={siteMetadata.language} className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link
           rel="apple-touch-icon"
@@ -168,7 +157,10 @@ document.addEventListener('click', function (event) {
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
         <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       </head>
-      <body className="overflow-x-hidden bg-white text-black antialiased dark:bg-gray-950 dark:text-white">
+      <body
+        className="overflow-x-hidden bg-white text-black antialiased dark:bg-gray-950 dark:text-white"
+        suppressHydrationWarning
+      >
         <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />
         <script
           type="application/ld+json"
