@@ -58,6 +58,7 @@ const requiredPaths = [
   'components/AppStoreButton.tsx',
   'components/AppScreenshotGallery.tsx',
   'components/BlogCTA.tsx',
+  'components/HeaderNav.tsx',
   'data/appScreenshots.ts',
   'lib/analytics.ts',
   'lib/constants.ts',
@@ -263,6 +264,36 @@ for (const verificationMeta of ['msvalidate.01', 'baidu-site-verification']) {
   if (!layout.includes(verificationMeta)) {
     fail(`layout.tsx missing webmaster verification meta: ${verificationMeta}`)
   }
+}
+
+const headerNavLinks = read('data/headerNavLinks.ts')
+for (const requiredNavCopy of ['Tools', 'Articles', 'Compare', 'Download', 'About']) {
+  if (!headerNavLinks.includes(requiredNavCopy)) {
+    fail(`Header navigation missing English label: ${requiredNavCopy}`)
+  }
+}
+for (const requiredNavCode of [
+  'getHeaderLocale',
+  'getHeaderNavLinks',
+  'getLanguageSwitchLink',
+  '/en/blog',
+]) {
+  if (!headerNavLinks.includes(requiredNavCode)) {
+    fail(`Header navigation missing locale support: ${requiredNavCode}`)
+  }
+}
+
+const header = read('components/Header.tsx')
+const headerNav = read('components/HeaderNav.tsx')
+const mobileNav = read('components/MobileNav.tsx')
+if (!header.includes('HeaderNav')) fail('Header must render the locale-aware HeaderNav component')
+for (const requiredHeaderNavCode of ['usePathname', 'getHeaderLocale', 'getLanguageSwitchLink']) {
+  if (!headerNav.includes(requiredHeaderNavCode)) {
+    fail(`HeaderNav missing locale-aware behavior: ${requiredHeaderNavCode}`)
+  }
+}
+if (!mobileNav.includes('languageSwitch')) {
+  fail('Mobile navigation must include the language switch link')
 }
 
 const staticPrivacy = read('public/localpass/privacy.html')
