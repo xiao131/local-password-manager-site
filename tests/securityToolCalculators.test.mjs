@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {
   calculateChecklistProgress,
   calculateReuseRisk,
+  calculateSeedPhraseStorageRisk,
   estimatePasswordCrackTime,
   getAccountPriority,
 } from '../lib/securityToolCalculators.mjs'
@@ -48,4 +49,22 @@ test('calculateChecklistProgress returns completed count and percent', () => {
     total: 4,
     percent: 50,
   })
+})
+
+test('calculateSeedPhraseStorageRisk flags screenshots and cloud copies as high risk', () => {
+  const result = calculateSeedPhraseStorageRisk(
+    {
+      hasScreenshot: true,
+      inCloudDrive: true,
+      sentInChat: false,
+      hasPaperBackup: false,
+      hasMultipleLocations: false,
+      testedRecovery: false,
+    },
+    'zh'
+  )
+
+  assert.equal(result.level, '高风险')
+  assert.ok(result.score >= 80)
+  assert.match(result.advice, /截图|云端/)
 })

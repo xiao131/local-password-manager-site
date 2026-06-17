@@ -7,6 +7,7 @@ import { trackEvent } from '@/lib/analytics'
 import {
   calculateChecklistProgress,
   calculateReuseRisk,
+  calculateSeedPhraseStorageRisk,
   estimatePasswordCrackTime,
   getAccountPriority,
 } from '@/lib/securityToolCalculators.mjs'
@@ -19,6 +20,13 @@ type Tool = {
   toolType?: string
   checklist?: string[]
   privacyFeatures?: string[]
+  warningTitle?: string
+  warningBody?: string
+  demoPhrase?: string
+  sections?: Array<{
+    title: string
+    body: string
+  }>
 }
 
 type ToolLocale = 'zh' | 'en'
@@ -114,6 +122,19 @@ const uiText = {
     yourSecurityScore: '你的安全评分：',
     expertAdvice: '专家建议：',
     retake: '重新测试',
+    seedPhraseRiskQuestions: {
+      hasScreenshot: '助记词是否以截图或照片形式保存在手机/电脑里？',
+      inCloudDrive: '助记词是否保存在网盘、同步备忘录、邮箱或在线文档里？',
+      sentInChat: '是否曾通过微信、短信、邮件或其他聊天工具发送过助记词？',
+      hasPaperBackup: '是否有纸质或金属离线备份？',
+      hasMultipleLocations: '是否有两个以上安全存放位置，避免单点丢失？',
+      testedRecovery: '是否用空钱包或小额钱包做过恢复演练？',
+    },
+    yes: '是',
+    no: '否',
+    seedPhraseRiskResult: '助记词保存风险',
+    showDemoPhrase: '显示公开测试样例',
+    testOnlyWarning: '请勿用于接收或保存任何资产。',
   },
   en: {
     backToTools: '← Back to free tools',
@@ -208,6 +229,21 @@ const uiText = {
     yourSecurityScore: 'Your security score:',
     expertAdvice: 'Recommendation:',
     retake: 'Retake',
+    seedPhraseRiskQuestions: {
+      hasScreenshot: 'Is the seed phrase stored as a screenshot or photo on a phone or computer?',
+      inCloudDrive:
+        'Is the seed phrase stored in cloud drives, synced notes, email, or online documents?',
+      sentInChat: 'Has the seed phrase ever been sent through chat, SMS, email, or messaging apps?',
+      hasPaperBackup: 'Do you have a paper or metal offline backup?',
+      hasMultipleLocations:
+        'Do you have more than one safe location to avoid single-location loss?',
+      testedRecovery: 'Have you tested recovery with an empty or small-value wallet?',
+    },
+    yes: 'Yes',
+    no: 'No',
+    seedPhraseRiskResult: 'Seed phrase storage risk',
+    showDemoPhrase: 'Show public test sample',
+    testOnlyWarning: 'Do not use this to receive or store any assets.',
   },
 } as const
 
@@ -963,6 +999,127 @@ function SecurityChecklistTool({ tool, locale }: { tool: Tool; locale: ToolLocal
   )
 }
 
+function WarningBox({ title, body }: { title?: string; body?: string }) {
+  if (!title && !body) return null
+
+  return (
+    <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-900 dark:border-amber-400/30 dark:bg-amber-900/20 dark:text-amber-100">
+      {title && <h2 className="mb-2 font-semibold">{title}</h2>}
+      {body && <p className="leading-7">{body}</p>}
+    </div>
+  )
+}
+
+function SeedPhraseRiskTool({ tool, locale }: { tool: Tool; locale: ToolLocale }) {
+  const ui = uiText[locale]
+  const [answers, setAnswers] = useState({
+    hasScreenshot: false,
+    inCloudDrive: false,
+    sentInChat: false,
+    hasPaperBackup: false,
+    hasMultipleLocations: false,
+    testedRecovery: false,
+  })
+  const result = calculateSeedPhraseStorageRisk(answers, locale)
+
+  const entries = Object.entries(ui.seedPhraseRiskQuestions) as Array<
+    [keyof typeof answers, string]
+  >
+
+  return (
+    <ToolShell tool={tool} locale={locale}>
+      <div className="space-y-4">
+        {entries.map(([key, label]) => (
+          <div key={key} className="rounded-xl border border-gray-200 p-4 dark:border-gray-700">
+            <p className="mb-3 font-medium text-gray-900 dark:text-white">{label}</p>
+            <div className="flex gap-3">
+              {[true, false].map((value) => (
+                <label
+                  key={`${key}-${value}`}
+                  className={`flex flex-1 cursor-pointer items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                    answers[key] === value
+                      ? 'border-primary-500 bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-300'
+                      : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name={key}
+                    checked={answers[key] === value}
+                    onChange={() => setAnswers((current) => ({ ...current, [key]: value }))}
+                    className="sr-only"
+                  />
+                  {value ? ui.yes : ui.no}
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <ResultBox title={ui.seedPhraseRiskResult}>
+        <div className="mb-3 flex items-center justify-between">
+          <span>{ui.riskScore}</span>
+          <span className="text-2xl font-bold text-gray-900 dark:text-white">
+            {result.score}/100
+          </span>
+        </div>
+        <p className="font-semibold text-gray-900 dark:text-white">{result.level}</p>
+        <p className="mt-2">{result.advice}</p>
+      </ResultBox>
+    </ToolShell>
+  )
+}
+
+function EducationTool({ tool, locale }: { tool: Tool; locale: ToolLocale }) {
+  return (
+    <ToolShell tool={tool} locale={locale}>
+      <WarningBox title={tool.warningTitle} body={tool.warningBody} />
+      <div className="space-y-5">
+        {(tool.sections || []).map((section) => (
+          <section
+            key={section.title}
+            className="rounded-2xl border border-gray-100 bg-gray-50 p-5 dark:border-gray-700 dark:bg-gray-900/50"
+          >
+            <h2 className="mb-2 font-semibold text-gray-900 dark:text-white">{section.title}</h2>
+            <p className="leading-7 text-gray-600 dark:text-gray-400">{section.body}</p>
+          </section>
+        ))}
+      </div>
+    </ToolShell>
+  )
+}
+
+function TestMnemonicDemoTool({ tool, locale }: { tool: Tool; locale: ToolLocale }) {
+  const [visible, setVisible] = useState(false)
+  const ui = uiText[locale]
+
+  return (
+    <ToolShell tool={tool} locale={locale}>
+      <WarningBox title={tool.warningTitle} body={tool.warningBody} />
+      <button
+        onClick={() => {
+          setVisible(true)
+          trackEvent('tool_demo_reveal', { tool: tool.slug })
+        }}
+        className="bg-primary-600 hover:bg-primary-500 w-full rounded-xl px-5 py-3 font-semibold text-white transition-colors"
+      >
+        {ui.showDemoPhrase}
+      </button>
+      {visible && (
+        <div className="mt-6 space-y-4">
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5 text-center font-mono text-lg leading-8 break-words text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+            {tool.demoPhrase}
+          </div>
+          <p className="text-center text-sm font-semibold text-rose-600 dark:text-rose-400">
+            {ui.testOnlyWarning}
+          </p>
+        </div>
+      )}
+    </ToolShell>
+  )
+}
+
 export default function SecurityToolRunner({
   tool,
   locale = 'zh',
@@ -994,6 +1151,12 @@ export default function SecurityToolRunner({
       return <AccountPriorityTool tool={tool} locale={locale} />
     case 'checklist':
       return <ChecklistTool tool={tool} locale={locale} />
+    case 'seedPhraseRisk':
+      return <SeedPhraseRiskTool tool={tool} locale={locale} />
+    case 'education':
+      return <EducationTool tool={tool} locale={locale} />
+    case 'testMnemonicDemo':
+      return <TestMnemonicDemoTool tool={tool} locale={locale} />
     default:
       return <ChecklistTool tool={tool} locale={locale} />
   }
