@@ -1,16 +1,20 @@
 import Image from './Image'
 import { appScreenshots } from '@/data/appScreenshots'
 
-export default function AppScreenshotGallery() {
+export default function AppScreenshotGallery({ language = 'zh' }: { language?: 'zh' | 'en' }) {
+  const isEnglish = language === 'en'
+
   return (
     <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-            App Store 真实产品截图
+            {isEnglish ? 'Real App Store Screenshots' : 'App Store 真实产品截图'}
           </h2>
           <p className="mx-auto mt-4 max-w-sm text-base text-gray-600 sm:max-w-xl sm:text-lg dark:text-gray-400">
-            预览密码管理、分类整理、标签和密码生成等核心界面。
+            {isEnglish
+              ? 'Preview password management, folders, tags, and password generation screens.'
+              : '预览密码管理、分类整理、标签和密码生成等核心界面。'}
           </p>
         </div>
         <div className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -27,7 +31,7 @@ export default function AppScreenshotGallery() {
                 />
               </div>
               <figcaption className="mt-3 text-center text-sm font-medium text-gray-700 dark:text-gray-300">
-                {screenshot.title}
+                {isEnglish ? screenshot.titleEn : screenshot.title}
               </figcaption>
             </figure>
           ))}

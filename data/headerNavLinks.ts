@@ -20,11 +20,11 @@ const headerNavLinks: Record<HeaderLocale, HeaderNavLink[]> = {
   ],
   en: [
     { href: '/en', title: 'Home' },
-    { href: '/tools', title: 'Tools' },
+    { href: '/en/tools', title: 'Tools' },
     { href: '/en/blog', title: 'Articles' },
-    { href: '/compare', title: 'Compare' },
-    { href: '/download', title: 'Download' },
-    { href: '/about', title: 'About' },
+    { href: '/en/compare', title: 'Compare' },
+    { href: '/en/download', title: 'Download' },
+    { href: '/en/about', title: 'About' },
   ],
 }
 

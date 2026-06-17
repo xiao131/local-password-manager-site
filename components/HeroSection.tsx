@@ -10,12 +10,23 @@ interface Props {
 }
 
 export default function HeroSection({ title, subtitle, language = 'zh' }: Props) {
+  const isEnglish = language === 'en'
+  const badgeFeatures = isEnglish
+    ? ['Offline', 'AES-256', 'No Data Collected', 'iPhone']
+    : undefined
+  const primaryScreenshot = isEnglish
+    ? '/static/images/app-screenshot-password-generator.webp'
+    : '/static/images/app-screenshot-password-management.webp'
+  const primaryAlt = isEnglish
+    ? 'Local Password Manager password generator screenshot'
+    : 'Local Password Manager App Screenshot'
+
   return (
     <div className="relative overflow-hidden pt-16 pb-32">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-16 px-6 lg:flex-row lg:px-8">
         <div className="mx-auto max-w-2xl flex-shrink-0 text-center lg:mx-0 lg:max-w-xl lg:pt-8 lg:text-left">
           <div className="mb-6 flex justify-center lg:justify-start">
-            <PrivacyBadge />
+            <PrivacyBadge features={badgeFeatures} />
           </div>
           <h1 className="mt-10 text-3xl font-bold tracking-tight [overflow-wrap:anywhere] text-gray-900 sm:text-6xl dark:text-white">
             {title}
@@ -45,8 +56,8 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
             {/* 主图：正面展示 */}
             <div className="relative z-10 w-[280px] overflow-hidden rounded-[2.5rem] border-[10px] border-gray-900 bg-gray-900 shadow-2xl ring-1 ring-gray-900/10 sm:w-[320px] dark:border-gray-800">
               <Image
-                src="/static/images/app-screenshot-password-management.webp"
-                alt="Local Password Manager App Screenshot"
+                src={primaryScreenshot}
+                alt={primaryAlt}
                 width={600}
                 height={1300}
                 className="h-auto w-full object-cover"
@@ -54,17 +65,18 @@ export default function HeroSection({ title, subtitle, language = 'zh' }: Props)
               />
             </div>
 
-            {/* 副图：侧面叠层展示视觉纵深 */}
-            <div className="absolute top-8 left-20 -z-10 hidden w-[280px] rotate-[8deg] overflow-hidden rounded-[2.5rem] border-[10px] border-gray-800/60 bg-gray-900 opacity-70 shadow-xl transition-transform hover:rotate-6 sm:left-32 sm:w-[320px] md:block">
-              <Image
-                src="/static/images/app-screenshot-password-generator.webp"
-                alt="Local Password Manager App Features"
-                width={600}
-                height={1300}
-                className="h-auto w-full object-cover"
-                sizes="320px"
-              />
-            </div>
+            {!isEnglish && (
+              <div className="absolute top-8 left-20 -z-10 hidden w-[280px] rotate-[8deg] overflow-hidden rounded-[2.5rem] border-[10px] border-gray-800/60 bg-gray-900 opacity-70 shadow-xl transition-transform hover:rotate-6 sm:left-32 sm:w-[320px] md:block">
+                <Image
+                  src="/static/images/app-screenshot-password-generator.webp"
+                  alt="Local Password Manager App Features"
+                  width={600}
+                  height={1300}
+                  className="h-auto w-full object-cover"
+                  sizes="320px"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

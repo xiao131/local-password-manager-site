@@ -1,8 +1,19 @@
+'use client'
+
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
 import SocialIcon from '@/components/social-icons'
+import { usePathname } from 'next/navigation'
+import { getHeaderLocale } from '@/data/headerNavLinks'
 
 export default function Footer() {
+  const pathname = usePathname() || '/'
+  const locale = getHeaderLocale(pathname)
+  const isEnglish = locale === 'en'
+  const homeHref = isEnglish ? '/en' : '/'
+  const privacyHref = isEnglish ? '/en/privacy' : '/privacy'
+  const termsHref = isEnglish ? '/en/terms' : '/terms'
+
   return (
     <footer>
       <div className="mt-16 flex flex-col items-center">
@@ -16,14 +27,14 @@ export default function Footer() {
           <div>{` • `}</div>
           <div>{`© ${new Date().getFullYear()}`}</div>
           <div>{` • `}</div>
-          <Link href="/">{siteMetadata.title.split('｜')[0]}</Link>
+          <Link href={homeHref}>{siteMetadata.title.split('｜')[0]}</Link>
         </div>
         <div className="mb-8 flex space-x-4 text-sm text-gray-500 dark:text-gray-400">
-          <Link href="/privacy" className="hover:text-primary-500">
-            隐私政策
+          <Link href={privacyHref} className="hover:text-primary-500">
+            {isEnglish ? 'Privacy Policy' : '隐私政策'}
           </Link>
-          <Link href="/terms" className="hover:text-primary-500">
-            用户协议
+          <Link href={termsHref} className="hover:text-primary-500">
+            {isEnglish ? 'Terms' : '用户协议'}
           </Link>
         </div>
       </div>

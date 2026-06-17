@@ -20,24 +20,27 @@ export function genPageMetadata({
   ...rest
 }: PageSEOProps): Metadata {
   const pageDescription = description || siteMetadata.description
+  const isEnglish = locale === 'en_US'
+  const siteTitle = isEnglish ? siteMetadata.headerTitle : siteMetadata.title
+  const fullTitle = `${title} | ${siteTitle}`
 
   return {
-    title,
+    title: isEnglish ? { absolute: fullTitle } : title,
     description: pageDescription,
     alternates: {
       canonical: path,
     },
     openGraph: {
-      title: `${title} | ${siteMetadata.title}`,
+      title: fullTitle,
       description: pageDescription,
       url: path,
-      siteName: siteMetadata.title,
+      siteName: siteTitle,
       images: image ? [image] : [siteMetadata.socialBanner],
       locale,
       type: 'website',
     },
     twitter: {
-      title: `${title} | ${siteMetadata.title}`,
+      title: fullTitle,
       description: pageDescription,
       card: 'summary_large_image',
       images: image ? [image] : [siteMetadata.socialBanner],

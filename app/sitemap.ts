@@ -15,24 +15,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.lastmod || post.date,
     }))
 
-  const routes = [
-    '',
-    'en',
-    'en/blog',
-    'download',
-    'blog',
-    'tools',
-    'compare',
-    'compare/local-password-manager-vs-notes',
-    'compare/local-password-manager-vs-browser-password-manager',
-    'compare/offline-password-manager-vs-cloud-password-manager',
-    'privacy',
-    'localpass/privacy.html',
-    'terms',
-    'about',
-    'tags',
-    ...securityTools.map((tool) => tool.href.replace(/^\//, '')),
-  ].map((route) => ({
+  const staticToolRoutes = [
+    'tools/password-generator',
+    'tools/password-strength-checker',
+    'tools/account-security-checklist',
+  ]
+
+  const dynamicToolRoutes = securityTools.map((tool) => tool.href.replace(/^\//, ''))
+  const englishToolRoutes = securityTools.map((tool) => `en${tool.href}`)
+
+  const routes = Array.from(
+    new Set([
+      '',
+      'en',
+      'en/blog',
+      'en/tools',
+      'en/compare',
+      'en/download',
+      'en/about',
+      'en/privacy',
+      'en/terms',
+      'download',
+      'blog',
+      'tools',
+      'compare',
+      'compare/local-password-manager-vs-notes',
+      'compare/local-password-manager-vs-browser-password-manager',
+      'compare/offline-password-manager-vs-cloud-password-manager',
+      'privacy',
+      'localpass/privacy.html',
+      'terms',
+      'about',
+      'tags',
+      ...staticToolRoutes,
+      ...dynamicToolRoutes,
+      ...englishToolRoutes,
+    ])
+  ).map((route) => ({
     url: route ? `${siteUrl}/${route}` : siteUrl,
     lastModified: new Date().toISOString().split('T')[0],
   }))
