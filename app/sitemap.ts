@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
+import { securityTools } from '@/lib/securityToolsCatalog.mjs'
 
 export const dynamic = 'force-static'
 
@@ -21,9 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'download',
     'blog',
     'tools',
-    'tools/password-generator',
-    'tools/password-strength-checker',
-    'tools/account-security-checklist',
     'compare',
     'compare/local-password-manager-vs-notes',
     'compare/local-password-manager-vs-browser-password-manager',
@@ -33,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'terms',
     'about',
     'tags',
+    ...securityTools.map((tool) => tool.href.replace(/^\//, '')),
   ].map((route) => ({
     url: route ? `${siteUrl}/${route}` : siteUrl,
     lastModified: new Date().toISOString().split('T')[0],
