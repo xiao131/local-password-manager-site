@@ -267,11 +267,7 @@ export default async function Page() {
             试试 {APP_NAME}，在 iPhone 本地管理你的账号密码。
           </p>
           <div className="mt-10 flex items-center justify-center gap-x-6">
-            <AppStoreButton
-              text="前往 App Store 下载"
-              source="home_bottom_cta"
-              className="!text-primary-900 hover:!text-primary-900 bg-white ring-1 ring-gray-200 ring-inset hover:bg-gray-50"
-            />
+            <AppStoreButton text="前往 App Store 下载" source="home_bottom_cta" variant="light" />
           </div>
         </div>
       </section>
