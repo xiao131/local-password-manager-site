@@ -21,7 +21,7 @@ const PRIMARY_CLASSES =
   'bg-primary-600 hover:bg-primary-500 !text-white visited:!text-white hover:!text-white focus-visible:!text-white'
 
 const LIGHT_CLASSES =
-  'bg-white ring-1 ring-gray-200 ring-inset hover:bg-gray-50 !text-primary-900 visited:!text-primary-900 hover:!text-primary-900 focus-visible:!text-primary-900'
+  'bg-white ring-1 ring-gray-200 ring-inset hover:bg-gray-100 !text-primary-900 visited:!text-primary-900 hover:!text-primary-900 focus-visible:!text-primary-900'
 
 export default function AppStoreButton({
   text = 'App Store 免费下载',
