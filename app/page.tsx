@@ -270,7 +270,7 @@ export default async function Page() {
             <AppStoreButton
               text="前往 App Store 下载"
               source="home_bottom_cta"
-              className="!text-primary-900 bg-white ring-1 ring-gray-200 ring-inset hover:bg-gray-50"
+              className="!text-primary-900 hover:!text-primary-900 bg-white ring-1 ring-gray-200 ring-inset hover:bg-gray-50"
             />
           </div>
         </div>
